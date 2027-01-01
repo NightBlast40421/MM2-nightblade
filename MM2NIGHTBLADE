@@ -1,26 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -253,7 +230,7 @@ local titleText = Instance.new("TextLabel")
 titleText.Size = UDim2.new(1, -180, 1, 0)
 titleText.Position = UDim2.fromOffset(90, 0)
 titleText.BackgroundTransparency = 1
-titleText.Text = "./M2DUELS"
+titleText.Text = "./mm2"
 titleText.TextColor3 = Color3.fromRGB(190, 190, 198)
 titleText.Font = UI_FONT
 titleText.TextSize = 14
@@ -397,7 +374,7 @@ local notificationTitle = Instance.new("TextLabel")
 notificationTitle.Size = UDim2.fromOffset(170, 24)
 notificationTitle.Position = UDim2.fromOffset(40, 0)
 notificationTitle.BackgroundTransparency = 1
-notificationTitle.Text = "./M2DUELS"
+notificationTitle.Text = "./mm2"
 notificationTitle.TextColor3 = Color3.fromRGB(190, 190, 198)
 notificationTitle.Font = UI_FONT
 notificationTitle.TextSize = 12
@@ -525,7 +502,7 @@ local function makeStackNotification(text)
 	title.Size = UDim2.fromOffset(170, 24)
 	title.Position = UDim2.fromOffset(40, 0)
 	title.BackgroundTransparency = 1
-	title.Text = "./M2DUELS"
+	title.Text = "./mm2"
 	title.TextColor3 = Color3.fromRGB(190, 190, 198)
 	title.Font = UI_FONT
 	title.TextSize = 12
@@ -633,11 +610,11 @@ local function playSequence()
 		"> config loaded, workspace ready...",
 		"> have fun, good luck in game...",
 		"",
-		"M2DUELS loader v8", 
+		"mm2 loader v8", 
 		"Loading screen ready.",
 		"> ready",
 		"> ------------------------------------------",
-		"> thank you for using M2DUELS",
+		"> thank you for using mm2",
 		"> have a great game, good luck!",
 		"",
 		"> loading screen finished",
@@ -743,7 +720,6 @@ shared = shared or {}
 
 
 
-
  
 local slinky = {
 	activeBinds = {},
@@ -822,7 +798,6 @@ local function pistonwareHttpGet(url, nocache, attempt)
 end
 
 
-
  
 local function pistonwareRequest(options)
 	local adapter = shared.PistonwareDevRequest
@@ -836,7 +811,6 @@ local function pistonwareRequest(options)
 	if not send then error('this executor has no request function', 0) end
 	return send(options)
 end
-
 
 
 
@@ -878,7 +852,6 @@ local hasBorderOffset = propertyExists('UIStroke', 'BorderOffset', UDim.new(0, 1
 
 
 
-
  
 local hasContentText = (function()
 	local ok, obj = pcall(Instance.new, 'TextLabel')
@@ -887,8 +860,6 @@ local hasContentText = (function()
 	obj:Destroy()
 	return readable
 end)()
-
-
 
 
 
@@ -930,7 +901,6 @@ end
 local gameCamera = workspace.CurrentCamera
 local gui
 
-
  
 local function viewportWidth()
 	local camera = gameCamera or workspace.CurrentCamera
@@ -940,7 +910,6 @@ local function viewportWidth()
 	end
 	return width
 end
-
 
 
 
@@ -965,14 +934,12 @@ executorName = executorName:lower()
 
 
 
-
  
 local isMacExecutor = executorName:find('opiumware') ~= nil or executorName:find('macsploit') ~= nil
 
 local function isMobile()
 	return inputService.TouchEnabled and not isMacExecutor
 end
-
 
 
 
@@ -1030,11 +997,9 @@ end
 
 
 
-
  
 local buildclock = os.clock()
 local yieldBudget = 0.01
-
 
  
 local function yieldBuild(budget)
@@ -1060,12 +1025,10 @@ end
 
 
 
-
  
 local startQueue, recycledStartJobs = {}, {}
 local startHead, startTail = 1, 0
 local startThread
-
 
 
 
@@ -1110,7 +1073,6 @@ end
 
 
 
-
  
 local RUN_HANDOVER = 5
 local function startRun(component, props, token)
@@ -1141,7 +1103,6 @@ local function loadJson(path)
 
 	return success and type(data) == 'table' and data or nil
 end
-
 
 
 
@@ -1197,7 +1158,6 @@ end
 
 
 
-
  
 local function writeJson(path, data)
 	local success, encoded = pcall(httpService.JSONEncode, httpService, data)
@@ -1223,9 +1183,7 @@ end
 
 
 
-
  
-
 local function usableProfileName(name)
 	return type(name) == 'string'
 		and name ~= ''
@@ -1233,7 +1191,6 @@ local function usableProfileName(name)
 		and not name:find('[^%w_%- ]')
 		and name:lower() ~= 'settings'
 end
-
 
 
 
@@ -1306,11 +1263,9 @@ do
 end
 
 
-
  
 local measureCache, measureCount = {}, 0
 local measureFallbackLabel
-
 local measureOld = {}
 local function getfontbounds(text, size, font)
 	if typeof(font) == 'EnumItem' then
@@ -1366,7 +1321,6 @@ local function getfontbounds(text, size, font)
 	measureCache[key] = bounds
 	return bounds
 end
-
 
 
 
@@ -1501,7 +1455,6 @@ end
 
 
 
-
  
 local tween = setmetatable({}, {
 	__index = function(self, key)
@@ -1510,7 +1463,6 @@ local tween = setmetatable({}, {
 		return registry
 	end
 })
-
 
 
 
@@ -1559,7 +1511,6 @@ end
 
 
 
-
  
 uipallet = {
 	Main = Color3.fromRGB(19, 19, 21), 
@@ -1571,7 +1522,6 @@ uipallet = {
 	IconFont = nil,
 	Tween = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out) 
 }
-
 
 
 
@@ -1634,21 +1584,17 @@ local theme = {
 	SlinkyInfo = TweenInfo.new(0.28, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 }
 
-
 function theme.Accent()
 	return Color3.fromHSV(slinky.accent.hue, slinky.accent.sat, slinky.accent.value)
 end
-
 
 function theme.Tint(accent, amount)
 	return theme.Card:Lerp(accent or theme.Accent(), amount or 0.18)
 end
 
-
 function theme.em(size)
 	return math.floor(size * theme.TextScale + 0.5)
 end
-
 
 
  
@@ -1656,10 +1602,8 @@ local accentPaints = {}
 
 
 
-
  
 local accentQueue = {gap = 0.05, last = 0, serial = 0, queued = false}
-
 
 local function runAccentPass()
 	accentQueue.queued = false
@@ -1672,7 +1616,6 @@ local function runAccentPass()
 		end
 	end
 end
-
 
 
 
@@ -1700,11 +1643,9 @@ local function paintAccent(hue, sat, val)
 	end)
 end
 
-
 function slinky:accentColor()
 	return theme.Accent()
 end
-
 
 
  
@@ -1761,7 +1702,6 @@ end
 
 
 
-
  
 local fonts = {
 	Ready = false,
@@ -1777,7 +1717,6 @@ local FONT_FACES = {
 	{Role = 'Bold', File = 'Inter-Bold.ttf', Weight = 700, Enum = Enum.FontWeight.Bold}
 }
 local FONT_ROLES = {Regular = 'Font', Medium = 'FontMedium', SemiBold = 'FontSemiBold', Bold = 'FontBold'}
-
 
  
 local ICON_FALLBACK = {
@@ -1801,10 +1740,8 @@ end
 
 
 
-
  
 local RESTYLE_BATCH = 40
-
 
  
 function fonts.restyle(remeasure)
@@ -1840,7 +1777,6 @@ function fonts.restyle(remeasure)
 end
 
 
-
  
 function fonts.track(obj, role)
 	role = role or 'Medium'
@@ -1848,7 +1784,6 @@ function fonts.track(obj, role)
 	fonts.Registry[obj] = {Role = role}
 	return obj
 end
-
 
 local function fontBodyValid(body)
 	if type(body) ~= 'string' or #body < 1024 then return false end
@@ -1865,7 +1800,6 @@ local function exists(path)
 	local ok, present = pcall(isfile, path)
 	return ok and present == true
 end
-
 
  
 local function downloadFont(file)
@@ -1890,7 +1824,6 @@ local function downloadFont(file)
 end
 
 
-
  
 local function familyId(name, faces, extension)
 	local entries = {}
@@ -1905,7 +1838,6 @@ local function familyId(name, faces, extension)
 	local ok, id = pcall(getcustomasset, path)
 	return ok and type(id) == 'string' and id:find('^rbx') and id or nil
 end
-
 
 
 
@@ -1964,7 +1896,6 @@ local function measureLabel(label)
 	return nil
 end
 
-
 local function preload(label)
 	local statuses = {}
 	local done = false
@@ -1998,7 +1929,6 @@ local function fmt(width)
 end
 
 
-
  
 local function faceDraws(face, calibration)
 	if not (slinky.gui and slinky.gui.Parent) then return 'unknown', 'no gui' end
@@ -2022,15 +1952,11 @@ local function faceDraws(face, calibration)
 	return verdict, 'fetch='..fetched..' service/label='..table.concat(notes, ' ')
 end
 
-
-
-
 local FAILURE_FILE = FONT_DIR..'/font-failures-3.txt'
 local function fontFailures()
 	local ok, body = pcall(readfile, FAILURE_FILE)
 	return ok and tonumber(body) or 0
 end
-
 
 
 
@@ -2086,13 +2012,11 @@ end
 
 
 
-
  
 local FONT_CHOICE = FONT_DIR..'/font-choice.txt'
 local function libraryFace(face)
 	return Font.fromId(12187365364, face.Enum)
 end
-
 
 
 
@@ -2272,7 +2196,6 @@ end
 
 
 
-
  
 local ui = {}
 
@@ -2283,8 +2206,6 @@ function ui.new(className, props, parent)
 			obj[key] = value
 		end
 	end
-	
-	
 	if obj:IsA('GuiObject') and obj.BackgroundTransparency < 1 then
 		obj.BackgroundTransparency = math.min(0.9, obj.BackgroundTransparency + 0.25) 
 	end
@@ -2335,7 +2256,6 @@ function ui.list(obj, gap, horizontal, align)
 end
 
 
-
  
 function ui.text(parent, props)
 	props = props or {}
@@ -2373,21 +2293,17 @@ end
 
 
 
-
  
 local CARET_PERIOD, CARET_PEAK, CARET_WIDTH = 0.785, 0.5, 2
-
 
  
 local CARET_LEAD, CARET_TRAIL = 3, 1
 local CARET_SPACE = '\u{A0}'
 local CARET_SELECTION = Color3.fromRGB(108, 162, 250)
-
 local CARET_SHOWN = {'FontFace', 'TextSize', 'TextXAlignment', 'TextYAlignment', 'TextWrapped', 'TextTruncate', 'LineHeight', 'RichText'}
 local CARET_MEASURE = {'FontFace', 'TextSize', 'LineHeight'}
 local CARET_WATCH = {'PlaceholderText', 'PlaceholderColor3', 'TextColor3', 'TextTransparency', 'FontFace', 'TextSize',
 	'TextXAlignment', 'TextYAlignment', 'TextWrapped', 'TextTruncate', 'LineHeight', 'RichText'}
-
 
 
 
@@ -2558,7 +2474,6 @@ function ui.caret(box)
 	sync()
 end
 
-
  
 ui.hovered = setmetatable({}, {__mode = 'k'})
 function ui.restHovered()
@@ -2578,10 +2493,8 @@ end
 
 
 
-
  
 ui.anim = {Active = {}}
-
 
 
 
@@ -2724,10 +2637,8 @@ end
 
 
 
-
  
 ui.fade = {}
-
 
 
 
@@ -2994,10 +2905,8 @@ end
 
 
 
-
  
 ui.hoverables = setmetatable({}, {__mode = 'k'})
-
 
 
  
@@ -3055,7 +2964,6 @@ function ui.hover(gui, enter, leave, region)
 end
 
 
-
  
 function ui.rehover()
 	local point = inputService:GetMouseLocation() + scaledgui.AbsolutePosition
@@ -3080,7 +2988,6 @@ function ui.rehover()
 end
 
 
-
  
 function ui.rehoverSoon()
 	if ui.rehoverQueued then return end
@@ -3096,12 +3003,10 @@ function ui.rehoverSoon()
 	end)
 end
 
-
 ui.shutHooks = {}
 function ui.whenShut(fn)
 	table.insert(ui.shutHooks, fn)
 end
-
 
 
  
@@ -3109,7 +3014,6 @@ ui.menuHooks = {}
 function ui.whenMenu(fn)
 	table.insert(ui.menuHooks, fn)
 end
-
 
 function ui.paintIcon(holder, value)
 	local image = holder:FindFirstChild('Glyph')
@@ -3119,11 +3023,8 @@ function ui.paintIcon(holder, value)
 	holder.TextColor3 = value
 end
 
-
-
 local ICON_DIR = 'M2DUELS Config/assets/icons' 
 local iconAssets, iconFetching = {}, {}
-
 
 local function iconFile(name)
 	local path = ICON_DIR..'/'..name..'.png'
@@ -3132,7 +3033,6 @@ local function iconFile(name)
 	local idOk, id = pcall(getcustomasset, path)
 	return idOk and type(id) == 'string' and id:find('^rbx') and id or ''
 end
-
 
 
 
@@ -3192,7 +3092,6 @@ local function iconImage(name)
 	return id
 end
 
-
  
 function ui.setIcon(holder, name)
 	local entry = fonts.Registry[holder]
@@ -3215,7 +3114,6 @@ function ui.setIcon(holder, name)
 		holder.Text = ''
 	end
 end
-
 
 
 
@@ -3256,7 +3154,6 @@ function ui.icon(parent, name, size, props)
 	if parent then holder.Parent = parent end
 	return holder
 end
-
 
 
 
@@ -3337,7 +3234,6 @@ end
 
 
 
-
  
 function ui.expander(parent, position, opts)
 	opts = opts or {}
@@ -3408,7 +3304,6 @@ function ui.expander(parent, position, opts)
 	return button, glyph, hover
 end
 
-
 function ui.row(children, props, height)
 	local row = ui.new('Frame', {
 		BackgroundTransparency = 1,
@@ -3419,8 +3314,6 @@ function ui.row(children, props, height)
 	}, children)
 	return row
 end
-
-
 
 function ui.rowLabel(row, props, reserve)
 	local indent = theme.Inset
@@ -3436,7 +3329,6 @@ function ui.rowLabel(row, props, reserve)
 		}
 	})
 end
-
 
 function ui.pill(parent, props)
 	local className = props.Class or 'TextButton'
@@ -3458,13 +3350,11 @@ function ui.pill(parent, props)
 	return pill
 end
 
-
 function ui.firstLine(text)
 	if type(text) ~= 'string' or text == '' then return '' end
 	text = removeTags(text)
 	return (text:match('^([^\n]*)') or text)
 end
-
 
 
 
@@ -3601,18 +3491,11 @@ end
 
 
 
-
  
 ui.escapes = {}
-
-
 ui.escapeAt, ui.escapePress, ui.escapeKey, ui.escapeFocus, ui.escapeMenuAt, ui.escapeMenuShut = -1, -1, -1, -1, -1, -1
-
 ui.escapeKeyPrev = -1
-
-
 ui.escapeActed, ui.escapeFocusBox = -1, nil
-
 
 function ui.pushEscape(owner, close, live)
 	ui.popEscape(owner)
@@ -3626,7 +3509,6 @@ function ui.popEscape(owner)
 		end
 	end
 end
-
 
 function ui.escapeTop()
 	for index = #ui.escapes, 1, -1 do
@@ -3643,7 +3525,6 @@ function ui.escapeTop()
 	end
 	return nil
 end
-
 
 
 
@@ -3730,7 +3611,6 @@ function ui.escape(source, pressAt)
 	return true
 end
 
-
 function ui.escapeLater(source, pressAt)
 	task.defer(function()
 		if slinky.loaded == nil then return end
@@ -3740,7 +3620,6 @@ function ui.escapeLater(source, pressAt)
 		ui.escape(source, pressAt)
 	end)
 end
-
 
 
 
@@ -3844,7 +3723,6 @@ function ui.modalCard(opts)
 	return modal
 end
 
-
 function ui.hsl(h, s, l)
 	h = math.clamp(tonumber(h) or 0, 0, 1)
 	s = math.clamp(tonumber(s) or 0, 0, 1)
@@ -3864,7 +3742,6 @@ function ui.toHsl(color)
 	return h, math.clamp(s, 0, 1), math.clamp(l, 0, 1)
 end
 
-
 function ui.rememberColor(color)
 	local recent = layout and layout.RecentColors
 	if typeof(color) ~= 'Color3' or not recent then return end
@@ -3879,7 +3756,6 @@ function ui.rememberColor(color)
 		table.remove(recent)
 	end
 end
-
 
 local KEY_SHORT = {
 	RightShift = 'RSHIFT', LeftShift = 'LSHIFT', RightControl = 'RCTRL', LeftControl = 'LCTRL',
@@ -3901,19 +3777,15 @@ function ui.keyText(keys)
 end
 
 
-
- 
 function ui.prettify(name)
 	if type(name) ~= 'string' then return '' end
 	local pretty = name:gsub('(%l)(%u)', '%1 %2'):gsub('(%u)(%u%l)', '%1 %2'):gsub('(%a)(%d)', '%1 %2')
 	return pretty
 end
 
-
 function ui.hex(value)
 	return string.format('#%02X%02X%02X', math.floor(value.R * 255 + 0.5), math.floor(value.G * 255 + 0.5), math.floor(value.B * 255 + 0.5))
 end
-
 
 function ui.insetUnits()
 	local inset = 0
@@ -3922,7 +3794,6 @@ function ui.insetUnits()
 	end)
 	return inset / math.max(scale.Scale, 0.05)
 end
-
 
 
 
@@ -3960,7 +3831,6 @@ end
 
 
 
-
  
 ui.hudCount = {Overlay = 0, Widget = 0}
 function ui.hudPlace(kind, index)
@@ -3987,7 +3857,6 @@ function ui.hudSlot(kind)
 end
 
 
-
  
 function ui.clampHud(obj, width, height)
 	if not (obj and obj.Parent) then return end
@@ -4005,7 +3874,6 @@ function ui.clampHud(obj, width, height)
 	end
 end
 
-
 function ui.clampAllHud()
 	for _, category in slinky.categories do
 		if type(category) == 'table' and category.kind == 'overlay' and not category.fixed and category.row then
@@ -4021,7 +3889,6 @@ function ui.clampAllHud()
 		end
 	end
 end
-
 
 
  
@@ -4055,17 +3922,11 @@ slinky.libraries = {
 
 
 
-
  
 local topbarGap = 7
-
-
-
-
 local topbarClusterSlack = 20
 local slinkyButtonSize = 32
 local slinkyButtonFallback = UDim2.new(1, -90, 0, 4)
-
 
 
 
@@ -4087,7 +3948,6 @@ local function slinkyButtonCorner()
 	return math.floor(inset.Max.X - 12 - slinkyButtonSize),
 		math.max(math.floor(inset.Max.Y - 2 - (44 + slinkyButtonSize) / 2), 4)
 end
-
 
 
 
@@ -4190,7 +4050,6 @@ end
 
 
 
-
  
 local function anchorSlinkyButton(button)
 	local current
@@ -4226,7 +4085,6 @@ local function anchorSlinkyButton(button)
 end
 
 
-
  
 slinky.menuButtonDocked = false
 function slinky:dockMenuButton(docked)
@@ -4245,7 +4103,6 @@ local function addCorner(parent, radius)
 
 	return corner
 end
-
 
 
  
@@ -4335,7 +4192,6 @@ end
 
 local tooltipsEnabled = true
 
-
  
 local function addTooltip()
 end
@@ -4348,10 +4204,8 @@ end
 
 
 
-
  
 ui.tooltipHovered = {}
-
 
 local function addRowTooltip(gui, text, anchor, title, bounds, noLight)
 	if type(text) ~= 'string' or text == '' then return end
@@ -4366,8 +4220,6 @@ local function addRowTooltip(gui, text, anchor, title, bounds, noLight)
 		ui.refreshTooltip()
 	end)
 end
-
-
 
 function ui.rowShowing(gui, point)
 	local node, page = gui, nil
@@ -4389,7 +4241,6 @@ end
 function ui.within(point, corner, size)
 	return point.X >= corner.X and point.X <= corner.X + size.X and point.Y >= corner.Y and point.Y <= corner.Y + size.Y
 end
-
 
 
 
@@ -4422,7 +4273,6 @@ function ui.measureTooltip(entry)
 	end)
 end
 
-
  
 function ui.lastInputTouch()
 	local ok, last = pcall(function()
@@ -4430,7 +4280,6 @@ function ui.lastInputTouch()
 	end)
 	return ok and last == Enum.UserInputType.Touch
 end
-
 
 
  
@@ -4447,7 +4296,6 @@ function ui.lightTitle(entry, lit)
 		title.TextColor3 = entry.TitleColor
 	end
 end
-
 
 
 
@@ -4475,7 +4323,6 @@ function ui.newTip(name, autoWidth)
 	ui.tips[tip] = true
 	return tip
 end
-
 
 
  
@@ -4525,7 +4372,6 @@ function ui.tipHide(tip)
 	tip.Label.Visible = false
 end
 
-
 function ui.hideTips()
 	for tip in ui.tips do
 		ui.tipHide(tip)
@@ -4537,7 +4383,6 @@ function ui.hideTips()
 	end
 end
 
-
 function ui.placeTips()
 	local done = {}
 	for tip in ui.tips do
@@ -4548,7 +4393,6 @@ function ui.placeTips()
 		end
 	end
 end
-
 
 
 
@@ -4710,11 +4554,9 @@ end
 
 
 
-
  
 local lighting = cloneref(game:GetService('Lighting'))
 local mobileBlur
-
 
 
 
@@ -4747,7 +4589,6 @@ local function setMobileBlur(enabled)
 		mobileBlur = nil
 	end
 end
-
 
 
 
@@ -4790,17 +4631,12 @@ end
 
 
 
-
  
 local NOTIFICATION_HEIGHT = 42
 local NOTIFICATION_GAP = 8
-
 ui.NotifyMargin = 12
 ui.NotifySlide = 720 
-
-
 ui.NotifyLifetime = 2
-
 
 
  
@@ -4813,7 +4649,6 @@ local function notificationOffset(index)
 	end
 	return before
 end
-
 
 
 
@@ -4830,7 +4665,6 @@ function ui.notificationPlace(index, hidden, before)
 end
 
 
-
  
 function ui.showingNotifications()
 	local list = {}
@@ -4845,8 +4679,6 @@ function ui.showingNotifications()
 	return list
 end
 
-
-
  
 function ui.restackNotifications()
 	if ui.restackQueued then return end
@@ -4859,7 +4691,6 @@ function ui.restackNotifications()
 		pcall(ui.restackNow)
 	end)
 end
-
 
 
 
@@ -4888,7 +4719,6 @@ function ui.restackNow()
 		before += notif:GetAttribute('Span') or (NOTIFICATION_HEIGHT + NOTIFICATION_GAP) * ui.hudZoom()
 	end
 end
-
 
  
 function ui.wrappedHeight(text, size, face, width)
@@ -4924,12 +4754,8 @@ end
 
 
 
-
  
 function slinky:notify(title, text, duration, type)
-	
-	
-	
 	local nbGateOpen = false
 	pcall(function() local e = getgenv and getgenv() if e then nbGateOpen = e.M2NotifyOpen == true end end)
 	if not nbGateOpen and tostring(text or '') ~= 'Loading BedWars modules...' then return end
@@ -4948,12 +4774,12 @@ function slinky:notify(title, text, duration, type)
 		duration = math.max(duration and duration > 0 and duration or 0, ui.NotifyLifetime)
 		local accent = type == 'alert' and theme.Red or type == 'warning' and theme.Yellow or type == 'success' and theme.NotifyGreen or theme.Accent()
 
-		local plainTitle = removeTags(tostring(title or 'M2DUELS'))
+		local plainTitle = removeTags(tostring(title or 'mm2'))
 		if #plainTitle > 18 or tostring(title):find('<', 1, true) then
 			text = tostring(title)..'  <font color="#a2a19d">'..tostring(text or '')..'</font>'
-			plainTitle = 'M2DUELS'
+			plainTitle = 'mm2'
 		elseif plainTitle:lower() == 'slinky' then
-			plainTitle = 'M2DUELS'
+			plainTitle = 'mm2'
 		end
 		local tagText = './' .. plainTitle 
 
@@ -5036,7 +4862,6 @@ function slinky:notify(title, text, duration, type)
 		}})
 		message.TextYAlignment = Enum.TextYAlignment.Center
 
-		
 		local notifyInfo = TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 		local function fade(value)
 			tween:Tween(notification, notifyInfo, {BackgroundTransparency = value}, 'notify')
@@ -5072,7 +4897,6 @@ function slinky:notify(title, text, duration, type)
 end
 
 
-
  
 local function declared(name, props)
 	if props == nil and type(name) ~= 'string' then
@@ -5099,7 +4923,6 @@ end
 
 
 
-
  
 local store = {
 	folder = 'M2DUELS Config/profiles', 
@@ -5114,18 +4937,14 @@ local store = {
 	snakes = {}
 }
 
-
 pcall(makefolder, 'M2DUELS Config')
 pcall(makefolder, store.folder)
 
 do
 	local MATCH_PLACE, LOBBY_PLACE = '6872274481', '6872265039'
-	
 	local BEDWARS_GUI = '2619619496.gui.txt'
-	
 	local META_ORDER = {'__on', '__lobby', '__bind', '__hold', '__mobile', '__hidden', '__pinned', '__pos',
 		'__open', '__selected', '__items'}
-	
 	local NESTED_ORDER = {'name', 'id', 'min', 'max', 'r', 'g', 'b', 'a', 'rainbow', 'rainbow_offset', 'preset',
 		'players', 'npcs', 'walls', 'invisible', 'milo', 'x', 'y', 'keys', 'hold', 'mobile', 'used', 'items',
 		'active', 'color'}
@@ -5137,23 +4956,18 @@ do
 	for index, key in NESTED_ORDER do
 		nestedRank[key] = #META_ORDER + index
 	end
-	
 	local OWNED = {
 		module = {'__bind', '__hold', '__mobile', '__hidden'},
 		legitModule = {'__pos'},
 		overlay = {'__bind', '__hold', '__mobile', '__pinned', '__pos'}
 	}
-	
 	local SHARED = {'__bind', '__hold', '__mobile', '__hidden', '__pos'}
-	
 	local SECTIONS = {categories = true, settings = true}
 
-	
 	local function bedwarsPath(name)
 		return store.folder..'/'..name..'.json'
 	end
 
-	
 
  
 	function store.path(name)
@@ -5163,14 +4977,11 @@ do
 		return store.folder..'/'..name..'.'..tostring(slinky.place)..'.json'
 	end
 
-	
 	function store.inBedwars()
 		local place = tostring(slinky.place)
 		return place == MATCH_PLACE or place == LOBBY_PLACE
 	end
 
-	
-	
 	function store.onKey()
 		return tostring(slinky.place) == LOBBY_PLACE and '__lobby' or '__on'
 	end
@@ -5203,7 +5014,6 @@ do
 		return true
 	end
 
-	
 	local function isList(value)
 		if type(value) ~= 'table' then
 			return false
@@ -5215,7 +5025,6 @@ do
 		return count == #value
 	end
 
-	
 	local function isObject(value)
 		return type(value) == 'table' and (next(value) == nil or not isList(value))
 	end
@@ -5235,7 +5044,6 @@ do
 		return names
 	end
 
-	
  
 	function store.snake(name)
 		local key = store.snakes[name]
@@ -5250,8 +5058,6 @@ do
 		return key
 	end
 
-	
-	
 	function store.keys(names)
 		local keys, taken, clash = {}, {}, false
 		for _, name in names do
@@ -5272,7 +5078,6 @@ do
 		return keys
 	end
 
-	
 	function store.optionKeys(options)
 		local names = {}
 		for name in options do
@@ -5283,9 +5088,7 @@ do
 		return store.keys(names), names
 	end
 
-	 
 
-	
 
  
 	local function numberText(value)
@@ -5330,7 +5133,6 @@ do
 		return keys
 	end
 
-	
 	local function valueText(value, rank)
 		local kind = type(value)
 		if kind == 'string' then
@@ -5355,7 +5157,6 @@ do
 		return '{'..table.concat(parts, ', ')..'}'
 	end
 
-	
 	local function entryText(entry)
 		if type(entry) == 'table' and next(entry) == nil then
 			return '{}'
@@ -5396,7 +5197,6 @@ do
 		return '{\n'..table.concat(lines, ',\n')..'\n}\n'
 	end
 
-	
 	function store.write(path, encode, data)
 		local encoded, text = pcall(encode, data)
 		if not encoded then
@@ -5405,7 +5205,6 @@ do
 		return pcall(writefile, path, text)
 	end
 
-	
  
 
 	function store.tidy(number)
@@ -5434,7 +5233,6 @@ do
 		return value, low, falling
 	end
 
-	
 	function store.hsv(red, green, blue)
 		local high, low = math.max(red, green, blue), math.min(red, green, blue)
 		local spread = high - low
@@ -5452,7 +5250,6 @@ do
 		return hue, high > 0 and spread / high or 0, high
 	end
 
-	
 	function store.color(hue, sat, value)
 		local red, green, blue = store.rgb(hue, sat, value)
 		return {r = store.tidy(red), g = store.tidy(green), b = store.tidy(blue)}
@@ -5463,7 +5260,6 @@ do
 	end
 	store.isColor = isColor
 
-	
  
 	function store.list(items, active)
 		local allOn = #items == #active
@@ -5486,7 +5282,6 @@ do
 		return {items = table.clone(items), active = table.clone(active)}
 	end
 
-	
 	function store.listed(value)
 		if type(value) ~= 'table' then
 			return {}, {}
@@ -5498,7 +5293,6 @@ do
 		return table.clone(value), table.clone(value)
 	end
 
-	
 	function store.bindInto(entry, bind)
 		local value = bind:save()
 		entry.__bind = #value.keys > 0 and value.keys or nil
@@ -5510,7 +5304,6 @@ do
 		return {keys = entry.__bind, hold = entry.__hold, mobile = entry.__mobile}
 	end
 
-	
 	function store.spot(value)
 		if type(value) == 'table' and isFiniteNumber(value.x) and isFiniteNumber(value.y) then
 			return value.x, value.y
@@ -5518,15 +5311,12 @@ do
 		return nil
 	end
 
-	 
 
-	
 	function store.entryKeys(object)
 		local name = object.name
 		return object.label or ui.prettify(name), ui.prettify(name)
 	end
 
-	
 
 
  
@@ -5557,7 +5347,6 @@ do
 		return type(entry) == 'table' and entry or nil
 	end
 
-	
 	function store.objects()
 		local list = {}
 		for _, category in slinky.categories do
@@ -5573,7 +5362,6 @@ do
 		return list
 	end
 
-	
 	function store.registered(object)
 		if object.kind == 'overlay' then
 			return slinky.categories[object.name] == object
@@ -5583,7 +5371,6 @@ do
 		return slinky.modules[object.name] == object
 	end
 
-	
 
 
 
@@ -5596,10 +5383,8 @@ do
 		return thing
 	end
 
-	
 	local DEFAULTED = {'__pinned', '__pos'}
 
-	
 
  
 	local function chosen(object, own, held)
@@ -5626,7 +5411,6 @@ do
 		return own
 	end
 
-	
 
  
 	function store.entryFor(object, entry)
@@ -5660,7 +5444,6 @@ do
 		return entry
 	end
 
-	
 	local function mergeSettings(held, own)
 		if type(held) ~= 'table' then
 			return own
@@ -5677,7 +5460,6 @@ do
 		return entry
 	end
 
-	
 	local function settingsCategories()
 		local names = {}
 		for name, category in slinky.categories do
@@ -5700,7 +5482,6 @@ do
 		return names, store.keys(names)
 	end
 
-	
 
 
 
@@ -5740,7 +5521,6 @@ do
 		return rows, inUse
 	end
 
-	
  
 	local function keepProfiles(settings, selected, rows)
 		if store.inBedwars() then
@@ -5756,7 +5536,6 @@ do
 		settings.places = places
 	end
 
-	
  
 	function store.handOver(settings, name)
 		for _, row in (store.ownProfiles(settings)) do
@@ -5767,7 +5546,6 @@ do
 		end
 	end
 
-	
 
 
 
@@ -5812,7 +5590,6 @@ do
 		return profile, settings
 	end
 
-	
 	function store.applySettings(settings)
 		local panes = named(settings.settings)
 		local names, keys = settingsPanes()
@@ -5838,13 +5615,11 @@ do
 		end
 	end
 
-	
 
 
 
  
 
-	
  
 	local function convertBind(bind)
 		if type(bind) ~= 'table' then
@@ -5881,7 +5656,6 @@ do
 
 	local TARGETS = {'Players', 'NPCs', 'Walls', 'Invisible', 'Milo'}
 
-	
 
  
 	local function convertOption(state)
@@ -5971,7 +5745,6 @@ do
 		return type(value) == 'number' and math.abs(value - target) < 1e-3
 	end
 
-	
 
 
 
@@ -6087,7 +5860,6 @@ do
 		return value
 	end
 
-	
 	local function layOver(merged, value)
 		for _, meta in SHARED do
 			if value[meta] == nil then
@@ -6100,7 +5872,6 @@ do
 		return merged
 	end
 
-	
 
  
 	function store.convertProfile(used, mobile)
@@ -6127,7 +5898,6 @@ do
 		return result
 	end
 
-	
 
 
 
@@ -6157,14 +5927,12 @@ do
 		return profile
 	end
 
-	
 	function store.sameFile(first, second)
 		first, second = tostring(first), tostring(second)
 		local bedwars = {[MATCH_PLACE] = true, [LOBBY_PLACE] = true}
 		return first == second or bedwars[first] == true and bedwars[second] == true
 	end
 
-	
  
 	function store.optionsOf(entries)
 		local out = {}
@@ -6193,7 +5961,6 @@ do
 		}
 	end
 
-	
 
 
 
@@ -6277,7 +6044,6 @@ do
 		return out
 	end
 
-	
 	local function splitName(stem, known)
 		for _, place in {MATCH_PLACE, LOBBY_PLACE} do
 			if #stem > #place and stem:sub(-#place) == place then
@@ -6317,7 +6083,6 @@ do
 		return body ~= nil and ok and isObject(data) and data or nil
 	end
 
-	
 	local function writeChecked(path, text)
 		if pcall(writefile, path, text) and loadJson(path) then
 			return true
@@ -6328,7 +6093,6 @@ do
 		return false
 	end
 
-	
 	local function decodeProfile(body)
 		local ok, data = pcall(function()
 			return httpService:JSONDecode(body)
@@ -6339,7 +6103,6 @@ do
 		return nil
 	end
 
-	
 
  
 	local function archivePath(name, body)
@@ -6354,7 +6117,6 @@ do
 		return to, false
 	end
 
-	
 
  
 	local function archive(name)
@@ -6376,7 +6138,6 @@ do
 		return type(delfile) == 'function' and (pcall(delfile, from)) or false
 	end
 
-	
 
 
 
@@ -6396,7 +6157,6 @@ do
 		return pcall(writefile, from, empty) and readText(from) == empty
 	end
 
-	
 
  
 	function store.dropOld(name)
@@ -6413,14 +6173,12 @@ do
 		end
 	end
 
-	
 	local function childName(path)
 		local name = tostring(path):gsub('\\', '/')
 		name = name:match('^.*profiles/(.+)$') or name
 		return not name:find('/', 1, true) and name or nil
 	end
 
-	
 
 
  
@@ -6446,7 +6204,6 @@ do
 		end
 	end
 
-	
 
 
 
@@ -6492,12 +6249,10 @@ do
 		end
 	end
 
-	
 	function store.pendingSync(name)
 		return store.path(name) == bedwarsPath(name) and store.syncedNames()[name] == true
 	end
 
-	
 
 
 
@@ -6741,7 +6496,6 @@ do
 end
 
 
-
  
 function slinky:savedOn(entry, on)
 	local key = store.onKey()
@@ -6756,11 +6510,9 @@ function slinky:savedOn(entry, on)
 	return entry
 end
 
-
 function slinky:profilePath(name)
 	return store.path(name)
 end
-
 
 function slinky:optionKey(object, name)
 	local keys = store.optionKeys(type(object.options) == 'table' and object.options or {})
@@ -6769,12 +6521,10 @@ end
 
 
 
-
  
 function slinky:rebase(option)
 	store.built(option)
 end
-
 
 
 
@@ -6810,7 +6560,7 @@ function slinky:load(skipSettings, profile)
 	if isfile(store.settingsPath) then
 		settings = loadJson(store.settingsPath)
 		if not settings then
-			self:notify('M2DUELS', 'Failed to load GUI settings.', 10, 'alert')
+			self:notify('Night Blade', 'Failed to load GUI settings.', 10, 'alert')
 			canSave = false
 		end
 		if profile and not skipSettings and not store.inBedwars() then
@@ -6849,7 +6599,7 @@ function slinky:load(skipSettings, profile)
 		entries = loadJson(path)
 		if not entries then
 			entries = {}
-			self:notify('M2DUELS', 'Failed to load '..self.profile..' profile.', 10, 'alert')
+			self:notify('Night Blade', 'Failed to load '..self.profile..' profile.', 10, 'alert')
 			canSave = false
 		end
 		unconverted = false
@@ -6886,8 +6636,8 @@ function slinky:load(skipSettings, profile)
 	self:updateOverlay(true)
 
 	if canSave then
-		self:notify('M2DUELS', 'Loaded profile '..self.profile, 3, 'success')
-		self:notify('M2DUELS', 'Enabled '..toggleCount..(toggleCount == 1 and ' mod' or ' mods'), 3)
+		self:notify('Night Blade', 'Loaded profile '..self.profile, 3, 'success')
+		self:notify('Night Blade', 'Enabled '..toggleCount..(toggleCount == 1 and ' mod' or ' mods'), 3)
 	end
 
 	local report = store.converted
@@ -6911,9 +6661,9 @@ function slinky:load(skipSettings, profile)
 		end
 		table.insert(said, unsaved)
 		local alert = #report.failed > 0 or #report.partial > 0
-		self:notify('M2DUELS', table.concat(said, ' '), 10, alert and 'alert' or nil)
+		self:notify('Night Blade', table.concat(said, ' '), 10, alert and 'alert' or nil)
 	elseif unsaved then
-		self:notify('M2DUELS', 'The old files of '..self.profile..' could not be read. '..unsaved, 10, 'alert')
+		self:notify('Night Blade', 'The old files of '..self.profile..' could not be read. '..unsaved, 10, 'alert')
 	end
 
 	if self.downloader then
@@ -6937,7 +6687,6 @@ function slinky:load(skipSettings, profile)
 
 	return toggleCount, canSave
 end
-
 
 
 
@@ -7054,7 +6803,6 @@ end
 
 
 
-
  
 function slinky:loadLate()
 	if shared.PistonwareBootFailed or not self.profile then return 0 end
@@ -7081,7 +6829,6 @@ function slinky:loadLate()
 	ui.anim.LoadEnded = os.clock()
 	return applied
 end
-
 
 
 
@@ -7113,10 +6860,8 @@ end
 
 
 
-
  
 local build = {}
-
 
 
 
@@ -7298,7 +7043,6 @@ function build.root()
 	scaledgui.Size = UDim2.fromScale(1 / scale.Scale, 1 / scale.Scale)
 	fonts.init()
 end
-
 
 
 
@@ -7624,7 +7368,6 @@ end
 
 
 
-
  
 function build.categories()
 	components.gui({})
@@ -7639,7 +7382,6 @@ function build.categories()
 end
 
 function build.lists()
-	
 
  
 	do
@@ -7695,7 +7437,6 @@ function build.lists()
 		slinky:clean(friends.colorUpdate)
 	end
 	
-	
 
  
 	local profilescategory = slinky:categoryList('Profiles', {
@@ -7706,7 +7447,6 @@ function build.lists()
 	})
 
 
-	
 
  
 	local function reinjectThroughLoader()
@@ -7716,14 +7456,13 @@ function build.lists()
 			local ok, source = pcall(pistonwareHttpGet, 'https://raw.githubusercontent.com/themagicpiston/pistonware/main/loader.lua', true)
 			local chunk = ok and type(source) == 'string' and loadstring(source, 'loader')
 			if not chunk then
-				slinky:notify('M2DUELS', 'Could not download the loader to reload. Run the loader again to load the config.', 15, 'alert')
+				slinky:notify('Night Blade', 'Could not download the loader to reload. Run the loader again to load the config.', 15, 'alert')
 				return false
 			end
 			chunk()
 		end
 	end
 
-	
 
 
 
@@ -7756,7 +7495,6 @@ function build.lists()
 		return (ok and type(merged) == 'string') and merged or content
 	end
 
-	
 
 
 
@@ -7769,8 +7507,6 @@ function build.lists()
 		Headers = {['User-Agent'] = 'pistonware', Accept = 'application/vnd.github+json'}
 	}
 
-	
-	
 	function profileSync.describe(status, body)
 		local message
 		pcall(function()
@@ -7788,7 +7524,6 @@ function build.lists()
 		return status and ('GitHub answered '..tostring(status)) or 'GitHub refused the request'
 	end
 
-	
 
  
 	function profileSync.get(url)
@@ -7810,7 +7545,6 @@ function build.lists()
 		return nil, reason or 'could not reach GitHub'
 	end
 
-	
  
 	function profileSync.json(url)
 		local body, reason = profileSync.get(url)
@@ -7827,7 +7561,6 @@ function build.lists()
 		return decoded
 	end
 
-	
 	function profileSync.localStamp()
 		local suc, res = pcall(readfile, 'M2DUELS Config/profiles/profilecommit.txt')
 		if not (suc and type(res) == 'string') then return nil end
@@ -7835,13 +7568,10 @@ function build.lists()
 		return res ~= '' and res or nil
 	end
 
-	
-	
 	function profileSync.hasBothConfigs()
 		return isfile(store.path('blatant')) and isfile(store.path('legit'))
 	end
 
-	
 
  
 	function profileSync.latestCommit()
@@ -7865,7 +7595,6 @@ function build.lists()
 		return nil, reason
 	end
 
-	
 
  
 	function profileSync.listFiles(commit)
@@ -7892,7 +7621,6 @@ function build.lists()
 		return nil, reason or 'the repo has no profiles'
 	end
 
-	
 
 
  
@@ -7912,7 +7640,6 @@ function build.lists()
 		return ('p1-%08x'):format(h)
 	end
 
-	
 
  
 	function profileSync.unusableBody(path, body)
@@ -7930,8 +7657,6 @@ function build.lists()
 		return false
 	end
 
-	
-	
 	function profileSync.downloadFile(path, commit)
 		local relPath = select(1, path:gsub('M2DUELS Config/', '')) 
 		local content
@@ -7956,7 +7681,6 @@ function build.lists()
 		return (pcall(writefile, path, content))
 	end
 
-	
 
 
  
@@ -7983,7 +7707,6 @@ function build.lists()
 		return synced, total - synced, landed
 	end
 
-	
 
 
 
@@ -8015,7 +7738,6 @@ function build.lists()
 		return synced, 'Synced '..synced..' file'..(synced == 1 and '' or 's')..' from GitHub'..(failed > 0 and ' ('..failed..' failed).' or '.')
 	end
 
-	
 
 
 
@@ -8095,14 +7817,14 @@ function build.lists()
 			busy = false
 			if not synced then
 				syncbutton.Text = 'Sync profiles from GitHub'
-				slinky:notify('M2DUELS', message, 10, 'alert')
+				slinky:notify('Night Blade', message, 10, 'alert')
 				return
 			end
 
 			pending, syncmessage = true, message
 			syncbutton.Text = 'Synced, choose a config'
 			refreshConfigButtons()
-			slinky:notify('M2DUELS', message..' Choose Blatant or Legit to load one.', 10)
+			slinky:notify('Night Blade', message..' Choose Blatant or Legit to load one.', 10)
 		end)
 
 		local configbuttons = {}
@@ -8132,14 +7854,14 @@ function build.lists()
 				if synced and synced > 0 then
 					pending, syncmessage = true, message
 				elseif not synced then
-					slinky:notify('M2DUELS', message..' Loading the copy already on disk.', 10, 'alert')
+					slinky:notify('Night Blade', message..' Loading the copy already on disk.', 10, 'alert')
 				end
 			end
 			if not isfile(store.path(name)) and not store.pendingSync(name) then
 				busy = false
 				syncbutton.Text = pending and 'Synced, choose a config' or 'Sync profiles from GitHub'
 				refreshConfigButtons()
-				slinky:notify('M2DUELS', 'There is no '..name..' config for this game yet, press Sync profiles first.', 10, 'alert')
+				slinky:notify('Night Blade', 'There is no '..name..' config for this game yet, press Sync profiles first.', 10, 'alert')
 				return
 			end
 			pending = false
@@ -8194,7 +7916,6 @@ function build.lists()
 		refreshConfigButtons()
 	end
 
-	
 
 
 
@@ -8229,7 +7950,6 @@ function build.lists()
 		return (suc and type(res) == 'string' and res ~= '') and res or nil
 	end
 
-	
 
 
 
@@ -8248,7 +7968,6 @@ function build.lists()
 	local B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 	local b64Lookup
 
-	
  
 	local function base64Encode(data)
 		local out = table.create(math.ceil(#data / 3) * 4)
@@ -8276,7 +7995,6 @@ function build.lists()
 		return text
 	end
 
-	
  
 	local function base64Decode(text)
 		if not b64Lookup then
@@ -8307,7 +8025,6 @@ function build.lists()
 		return table.concat(out)
 	end
 
-	
 
 
 
@@ -8363,7 +8080,6 @@ function build.lists()
 		return table.concat(bytes)
 	end
 
-	
 
 
  
@@ -8427,7 +8143,6 @@ function build.lists()
 		return table.concat(out)
 	end
 
-	
 
  
 	local function packExport(text)
@@ -8457,7 +8172,6 @@ function build.lists()
 		return (pcall(writefile, EXPORT_FOLDER..'/'..name..'.txt', blob))
 	end
 
-	
 
 
 
@@ -8486,7 +8200,6 @@ function build.lists()
 		return (suc and type(res) == 'table') and res or nil
 	end
 
-	
 
  
 	local function sanitizeName(name)
@@ -8496,7 +8209,6 @@ function build.lists()
 		return name ~= '' and name:sub(1, 24) or nil
 	end
 
-	
 
 
 
@@ -8504,7 +8216,6 @@ function build.lists()
  
 
 
-	
 
 
  
@@ -8517,7 +8228,7 @@ function build.lists()
 		local path = store.path(name)
 		local data = isfile(path) and loadJson(path)
 		if type(data) ~= 'table' then
-			slinky:notify('M2DUELS', 'Nothing to export -- the '..name..' profile has no file yet.', 10, 'alert')
+			slinky:notify('Night Blade', 'Nothing to export -- the '..name..' profile has no file yet.', 10, 'alert')
 			return
 		end
 
@@ -8529,7 +8240,7 @@ function build.lists()
 			Data = data
 		})
 		if not suc then
-			slinky:notify('M2DUELS', 'Export failed, '..tostring(blob), 10, 'alert')
+			slinky:notify('Night Blade', 'Export failed, '..tostring(blob), 10, 'alert')
 			return
 		end
 
@@ -8537,18 +8248,16 @@ function build.lists()
 		local filename = 'profile-'..name
 		local wrote = writeExport(filename, blob)
 		if setClipboard(blob) then
-			slinky:notify('M2DUELS', 'Copied the <font color="'..ui.hex(theme.Accent())..'">'..name..'</font> profile to your clipboard'..(wrote and ' and to '..EXPORT_FOLDER..'/'..filename..'.txt.' or '.'), 10)
+			slinky:notify('Night Blade', 'Copied the <font color="'..ui.hex(theme.Accent())..'">'..name..'</font> profile to your clipboard'..(wrote and ' and to '..EXPORT_FOLDER..'/'..filename..'.txt.' or '.'), 10)
 		elseif wrote then
-			slinky:notify('M2DUELS', 'Your executor has no clipboard access, so the profile was written to '..EXPORT_FOLDER..'/'..filename..'.txt instead.', 10)
+			slinky:notify('Night Blade', 'Your executor has no clipboard access, so the profile was written to '..EXPORT_FOLDER..'/'..filename..'.txt instead.', 10)
 		else
-			slinky:notify('M2DUELS', 'Export failed -- could not reach the clipboard or write to '..EXPORT_FOLDER..'.', 10, 'alert')
+			slinky:notify('Night Blade', 'Export failed -- could not reach the clipboard or write to '..EXPORT_FOLDER..'.', 10, 'alert')
 		end
 	end
 
-	
 	local profileimportbox
 
-	
 
 
 
@@ -8561,19 +8270,19 @@ function build.lists()
 	local function readProfileImport(takeFlags)
 		local blob = readImport(profileimportbox, EXPORT_FOLDER..'/importprofile.txt')
 		if not blob then
-			slinky:notify('M2DUELS', 'Nothing to import. Paste a profile code into the Import profile box first.', 10, 'alert')
+			slinky:notify('Night Blade', 'Nothing to import. Paste a profile code into the Import profile box first.', 10, 'alert')
 			return nil
 		end
 
 		blob = blob:gsub('^%s+', ''):gsub('%s+$', '')
 		if blob:sub(1, #PACK_PREFIX) ~= PACK_PREFIX then
-			slinky:notify('M2DUELS', 'That is not a profile code. Profile codes start with PW1| and come from the Export profile button.', 10, 'alert')
+			slinky:notify('Night Blade', 'That is not a profile code. Profile codes start with PW1| and come from the Export profile button.', 10, 'alert')
 			return nil
 		end
 
 		local decoded = decodeImport(blob)
 		if not decoded then
-			slinky:notify('M2DUELS', 'That profile code is cut off or damaged. Copy the whole code again and paste it.', 10, 'alert')
+			slinky:notify('Night Blade', 'That profile code is cut off or damaged. Copy the whole code again and paste it.', 10, 'alert')
 			return nil
 		end
 
@@ -8581,7 +8290,7 @@ function build.lists()
 			if takeFlags and profilescategory.importFlags then
 				profilescategory.importFlags(decoded)
 			else
-				slinky:notify('M2DUELS', 'That is an FFlags code, not a profile. Paste it into the Import profile box or into Add FFlags.', 10, 'alert')
+				slinky:notify('Night Blade', 'That is an FFlags code, not a profile. Paste it into the Import profile box or into Add FFlags.', 10, 'alert')
 			end
 			return nil
 		end
@@ -8595,11 +8304,11 @@ function build.lists()
 		if type(payload.Modules) == 'table' then
 			local ok, entries = pcall(store.convertProfile, {{tostring(place), payload}}, isMobile())
 			if not ok then
-				slinky:notify('M2DUELS', 'That profile could not be converted to the new format.', 10, 'alert')
+				slinky:notify('Night Blade', 'That profile could not be converted to the new format.', 10, 'alert')
 				return nil
 			end
 			if not store.sameFile(place, slinky.place) then
-				slinky:notify('M2DUELS', 'Heads up: that profile was exported for a different game, most of its modules will not exist here.', 10, 'alert')
+				slinky:notify('Night Blade', 'Heads up: that profile was exported for a different game, most of its modules will not exist here.', 10, 'alert')
 				return store.optionsOf(entries), name, 'options'
 			end
 			return entries, name, 'place'
@@ -8614,17 +8323,16 @@ function build.lists()
 			entries = entries or entry.__on ~= nil or entry.__lobby ~= nil
 		end
 		if not entries then
-			slinky:notify('M2DUELS', 'That code is not a M2DUELS profile.', 10, 'alert')
+			slinky:notify('Night Blade', 'That code is not a Night Blade profile.', 10, 'alert')
 			return nil
 		end
 		if not store.sameFile(place, slinky.place) then
-			slinky:notify('M2DUELS', 'Heads up: that profile was exported for a different game, most of its modules will not exist here.', 10, 'alert')
+			slinky:notify('Night Blade', 'Heads up: that profile was exported for a different game, most of its modules will not exist here.', 10, 'alert')
 			return store.optionsOf(payload), name, 'options'
 		end
 		return payload, name
 	end
 
-	
 
  
 	local function importedInto(name, payload, part)
@@ -8641,7 +8349,6 @@ function build.lists()
 		return store.write(path, store.profileText, payload)
 	end
 
-	
 
 
 
@@ -8658,7 +8365,7 @@ function build.lists()
 
 		local ok, err = importedInto(name, payload, part)
 		if not ok then
-			slinky:notify('M2DUELS', 'Import failed, '..tostring(err), 10, 'alert')
+			slinky:notify('Night Blade', 'Import failed, '..tostring(err), 10, 'alert')
 			return
 		end
 
@@ -8672,14 +8379,13 @@ function build.lists()
 
 		if name == slinky.profile then
 			slinky:load(true, name)
-			slinky:notify('M2DUELS', 'Imported into <font color="'..ui.hex(theme.Accent())..'">'..name..'</font>.', 10)
+			slinky:notify('Night Blade', 'Imported into <font color="'..ui.hex(theme.Accent())..'">'..name..'</font>.', 10)
 			return
 		end
 
-		slinky:notify('M2DUELS', (existed and 'Replaced <font color="'..ui.hex(theme.Accent())..'">' or 'Imported as <font color="'..ui.hex(theme.Accent())..'">')..name..'</font>, click it in the Profiles tab to load it.', 10)
+		slinky:notify('Night Blade', (existed and 'Replaced <font color="'..ui.hex(theme.Accent())..'">' or 'Imported as <font color="'..ui.hex(theme.Accent())..'">')..name..'</font>, click it in the Profiles tab to load it.', 10)
 	end
 
-	
 
  
 	local function importInto(target)
@@ -8688,7 +8394,7 @@ function build.lists()
 		ui.confirm("Replace the '"..target.."' profile with the one you copied?", function()
 			local ok, err = importedInto(target, payload, part)
 			if not ok then
-				slinky:notify('M2DUELS', 'Import failed, '..tostring(err), 10, 'alert')
+				slinky:notify('Night Blade', 'Import failed, '..tostring(err), 10, 'alert')
 				return
 			end
 			if profileimportbox then
@@ -8697,17 +8403,16 @@ function build.lists()
 			if target == slinky.profile then
 				slinky:load(true)
 			end
-			slinky:notify('M2DUELS', 'Imported into <font color="'..ui.hex(theme.Accent())..'">'..target..'</font>.', 10)
+			slinky:notify('Night Blade', 'Imported into <font color="'..ui.hex(theme.Accent())..'">'..target..'</font>.', 10)
 		end, 'Replace')
 	end
 
-	 
 	local function copyFolder(name)
 		local path = store.path(name)
 		if setClipboard(path) then
-			slinky:notify('M2DUELS', 'Copied <font color="'..ui.hex(theme.Accent())..'">'..path..'</font> -- it is inside your executor\'s workspace folder.', 8)
+			slinky:notify('Night Blade', 'Copied <font color="'..ui.hex(theme.Accent())..'">'..path..'</font> -- it is inside your executor\'s workspace folder.', 8)
 		else
-			slinky:notify('M2DUELS', 'The profile is at '..path..' inside your executor\'s workspace folder.', 8)
+			slinky:notify('Night Blade', 'The profile is at '..path..' inside your executor\'s workspace folder.', 8)
 		end
 	end
 
@@ -8716,7 +8421,6 @@ function build.lists()
 		import = importInto,
 		folder = copyFolder
 	}
-	
 	profilescategory.packCode = packExport
 
 	profilescategory.inline:divider('Share profiles')
@@ -8728,7 +8432,6 @@ function build.lists()
 		about = 'Copies the profile you are on to your clipboard and to '..EXPORT_FOLDER
 	})
 
-	
  
 	profileimportbox = profilescategory.inline:textbox('Import profile', {
 		sub = true,
@@ -8743,7 +8446,6 @@ function build.lists()
 		about = 'Paste a profile code from Export profile and press Enter'
 	})
 
-	
 
 
  
@@ -8780,7 +8482,6 @@ function build.lists()
 		about = 'Imports the profile code in the box above, or the one on your clipboard'
 	})
 
-	
 
 
 
@@ -8802,13 +8503,11 @@ function build.lists()
 		return FFLAG_FOLDER..'/'..name..'.txt'
 	end
 
-	
 
  
 	local selectedFFlag = 'default'
 	local applyFFlags
 
-	
 
 
 
@@ -8890,7 +8589,6 @@ function build.lists()
 		end
 	})
 
-	 
 	local function countFlags(data)
 		local count = 0
 		for flag in data do
@@ -8901,7 +8599,6 @@ function build.lists()
 		return count
 	end
 
-	
 
 
  
@@ -8928,7 +8625,6 @@ function build.lists()
 		return type(data) == 'table' and data or {}
 	end
 
-	
 
 
 
@@ -8944,7 +8640,6 @@ function build.lists()
 
  
 	local FFLAG_PREFIXES = {'DFFlag', 'DFInt', 'DFString', 'DFLog', 'FFlag', 'FInt', 'FString', 'FLog'}
-	
  
 	local function bareFlagName(flag)
 		for _, prefix in FFLAG_PREFIXES do
@@ -8955,7 +8650,6 @@ function build.lists()
 		return flag
 	end
 
-	
 
 
 
@@ -8980,7 +8674,6 @@ function build.lists()
 		return wanted
 	end
 
-	
 
  
 	local function sameFlagValue(have, wanted)
@@ -8991,7 +8684,6 @@ function build.lists()
 		return text == wanted
 	end
 
-	
 
 
 
@@ -9019,7 +8711,6 @@ function build.lists()
 		end
 	end
 
-	
 
  
 	local function releaseGuard(generation)
@@ -9032,7 +8723,6 @@ function build.lists()
 		end)
 	end
 
-	
 	local function readQuarantine()
 		local quarantine = {}
 		local data = loadJson(fflagRun.Quarantine)
@@ -9048,7 +8738,6 @@ function build.lists()
 		return quarantine
 	end
 
-	
 	local function takeLeftover(quarantine)
 		local ok, text = pcall(readfile, fflagRun.Applying)
 		if not (ok and type(text) == 'string') or not text:find('%S') then
@@ -9077,13 +8766,11 @@ function build.lists()
 		return caught
 	end
 
-	
 	local function someNames(names, most)
 		local shown = table.move(names, 1, math.min(#names, most), 1, {})
 		return table.concat(shown, ', ')..(#names > most and ' and '..(#names - most)..' more' or '')
 	end
 
-	
 	local function skipSuffix(result)
 		local parts = {}
 		if #result.Strings > 0 then
@@ -9100,13 +8787,11 @@ function build.lists()
 		return #parts > 0 and ' Skipped '..table.concat(parts, '; ')..'.' or ''
 	end
 
-	 
 	local function resultSuffix(result)
 		local attempted = result.Total - result.Skipped
 		return (attempted > 0 and applySuffix(attempted, result.Failed, result.Verified, result.Verifiable) or '.')..skipSuffix(result)
 	end
 
-	
 
 
 
@@ -9148,7 +8833,7 @@ function build.lists()
 			end
 			local caught = takeLeftover(quarantine)
 			if #caught > 0 then
-				slinky:notify('M2DUELS', 'Roblox closed while '..(#caught == 1 and 'this flag was' or 'these flags were')..' going in last time, so '..(#caught == 1 and 'it is' or 'they are')..' quarantined and skipped from now on: '..someNames(caught, 8)..'. If that was not a crash, Clear FFlag quarantine lets '..(#caught == 1 and 'it' or 'them')..' in again.', 15, 'alert')
+				slinky:notify('Night Blade', 'Roblox closed while '..(#caught == 1 and 'this flag was' or 'these flags were')..' going in last time, so '..(#caught == 1 and 'it is' or 'they are')..' quarantined and skipped from now on: '..someNames(caught, 8)..'. If that was not a crash, Clear FFlag quarantine lets '..(#caught == 1 and 'it' or 'them')..' in again.', 15, 'alert')
 			end
 		end
 
@@ -9263,17 +8948,15 @@ function build.lists()
 		finish(result)
 	end
 
-	 
 	local function reportApply(result)
 		if result.Total - result.Skipped <= 0 then
-			slinky:notify('M2DUELS', 'None of the '..result.Total..' flags in <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font> were applied.'..skipSuffix(result), 10, 'alert')
+			slinky:notify('Night Blade', 'None of the '..result.Total..' flags in <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font> were applied.'..skipSuffix(result), 10, 'alert')
 			return
 		end
-		slinky:notify('M2DUELS', 'Applied '..(result.Total - result.Skipped - result.Failed)..' of '..result.Total..' flags from <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font>'..resultSuffix(result), 10,
+		slinky:notify('Night Blade', 'Applied '..(result.Total - result.Skipped - result.Failed)..' of '..result.Total..' flags from <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font>'..resultSuffix(result), 10,
 			(result.Verifiable and result.Verified <= 0) and 'alert' or nil)
 	end
 
-	
 
 
 
@@ -9316,7 +8999,7 @@ function build.lists()
 		if result.Total <= 0 then
 			releaseGuard(generation)
 			if not quiet then
-				slinky:notify('M2DUELS', 'Switched to <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font>, which has no flags in it yet.', 5)
+				slinky:notify('Night Blade', 'Switched to <font color="'..ui.hex(theme.Accent())..'">'..result.Set..'</font>, which has no flags in it yet.', 5)
 			end
 			if done then done(result) end
 			return
@@ -9324,7 +9007,7 @@ function build.lists()
 
 		if not setter then
 			releaseGuard(generation)
-			slinky:notify('M2DUELS', 'Your executor cannot set fast flags (no setfflag), so the list here is stored but not applied.', 10, 'alert')
+			slinky:notify('Night Blade', 'Your executor cannot set fast flags (no setfflag), so the list here is stored but not applied.', 10, 'alert')
 			result.Failed = result.Total
 			if done then done(result) end
 			return
@@ -9333,7 +9016,7 @@ function build.lists()
 		task.spawn(runFFlagApply, generation, flags, setter, getter, result, function(final)
 			local attempted = final.Total - final.Skipped
 			if attempted > 0 and final.Failed >= attempted then
-				slinky:notify('M2DUELS', 'None of the '..final.Total..' flags in '..final.Set..' could be applied.'..skipSuffix(final), 10, 'alert')
+				slinky:notify('Night Blade', 'None of the '..final.Total..' flags in '..final.Set..' could be applied.'..skipSuffix(final), 10, 'alert')
 			elseif not quiet then
 				reportApply(final)
 			end
@@ -9341,7 +9024,6 @@ function build.lists()
 		end)
 	end
 
-	
  
 	local function exportFFlags(name)
 		name = type(name) == 'string' and name or selectedFFlag
@@ -9349,7 +9031,7 @@ function build.lists()
 		local flags = type(data) == 'table' and data or {}
 		local count = countFlags(flags)
 		if count <= 0 then
-			slinky:notify('M2DUELS', 'Nothing to export -- '..name..' has no flags in it.', 10, 'alert')
+			slinky:notify('Night Blade', 'Nothing to export -- '..name..' has no flags in it.', 10, 'alert')
 			return
 		end
 
@@ -9360,7 +9042,7 @@ function build.lists()
 			Data = flags
 		})
 		if not suc then
-			slinky:notify('M2DUELS', 'Export failed, '..tostring(blob), 10, 'alert')
+			slinky:notify('Night Blade', 'Export failed, '..tostring(blob), 10, 'alert')
 			return
 		end
 
@@ -9368,15 +9050,14 @@ function build.lists()
 		local filename = 'fflags-'..(sanitizeName(name) or 'export')
 		local wrote = writeExport(filename, blob)
 		if setClipboard(blob) then
-			slinky:notify('M2DUELS', 'Copied '..count..' flag'..(count == 1 and '' or 's')..' from <font color="'..ui.hex(theme.Accent())..'">'..name..'</font> to your clipboard'..(wrote and ' and to '..EXPORT_FOLDER..'/'..filename..'.txt.' or '.'), 10)
+			slinky:notify('Night Blade', 'Copied '..count..' flag'..(count == 1 and '' or 's')..' from <font color="'..ui.hex(theme.Accent())..'">'..name..'</font> to your clipboard'..(wrote and ' and to '..EXPORT_FOLDER..'/'..filename..'.txt.' or '.'), 10)
 		elseif wrote then
-			slinky:notify('M2DUELS', 'Your executor has no clipboard access, so '..count..' flags were written to '..EXPORT_FOLDER..'/'..filename..'.txt instead.', 10)
+			slinky:notify('Night Blade', 'Your executor has no clipboard access, so '..count..' flags were written to '..EXPORT_FOLDER..'/'..filename..'.txt instead.', 10)
 		else
-			slinky:notify('M2DUELS', 'Export failed -- could not reach the clipboard or write to '..EXPORT_FOLDER..'.', 10, 'alert')
+			slinky:notify('Night Blade', 'Export failed -- could not reach the clipboard or write to '..EXPORT_FOLDER..'.', 10, 'alert')
 		end
 	end
 
-	
 
 
  
@@ -9384,7 +9065,7 @@ function build.lists()
 		local data = type(decoded.Data) == 'table' and decoded.Data or {}
 		local count = countFlags(data)
 		if count <= 0 then
-			slinky:notify('M2DUELS', 'That FFlags export has no flags in it.', 10, 'alert')
+			slinky:notify('Night Blade', 'That FFlags export has no flags in it.', 10, 'alert')
 			return
 		end
 		local name = sanitizeName(decoded.Name) or 'imported'
@@ -9392,7 +9073,7 @@ function build.lists()
 		ensureFolder(FFLAG_FOLDER)
 		local ok, err = writeJson(fflagPath(name), data)
 		if not ok then
-			slinky:notify('M2DUELS', 'Import failed, '..tostring(err), 10, 'alert')
+			slinky:notify('Night Blade', 'Import failed, '..tostring(err), 10, 'alert')
 			return
 		end
 		if not existed then
@@ -9406,15 +9087,14 @@ function build.lists()
 		local label = '<font color="'..ui.hex(theme.Accent())..'">'..name..'</font>'
 		if name == selectedFFlag then
 			applyFFlags()
-			slinky:notify('M2DUELS', 'Replaced the FFlags profile '..label..' with the '..count..' flag'..(count == 1 and '' or 's')..' you pasted.', 10)
+			slinky:notify('Night Blade', 'Replaced the FFlags profile '..label..' with the '..count..' flag'..(count == 1 and '' or 's')..' you pasted.', 10)
 			return
 		end
-		slinky:notify('M2DUELS', (existed and 'Replaced' or 'Imported')..' the FFlags profile '..label..' ('..count..' flag'..(count == 1 and '' or 's')..'). Apply it from its card under FFlags.', 10)
+		slinky:notify('Night Blade', (existed and 'Replaced' or 'Imported')..' the FFlags profile '..label..' ('..count..' flag'..(count == 1 and '' or 's')..'). Apply it from its card under FFlags.', 10)
 	end
 
 	local fflagimportbox
 
-	
 
 
 
@@ -9424,18 +9104,18 @@ function build.lists()
 		target = type(target) == 'string' and target or selectedFFlag
 		local blob = readImport(fflagimportbox, FFLAG_FOLDER..'/import.txt')
 		if not blob then
-			slinky:notify('M2DUELS', 'Nothing to add. Paste flags into the Add FFlags box first.', 10, 'alert')
+			slinky:notify('Night Blade', 'Nothing to add. Paste flags into the Add FFlags box first.', 10, 'alert')
 			return
 		end
 
 		local decoded = decodeImport(blob)
 		if not decoded then
-			slinky:notify('M2DUELS', 'Those are not flags. Paste a list of FFlags or an FFlags code.', 10, 'alert')
+			slinky:notify('Night Blade', 'Those are not flags. Paste a list of FFlags or an FFlags code.', 10, 'alert')
 			return
 		end
 
 		if decoded.AlSploit == 'profile' then
-			slinky:notify('M2DUELS', 'That is a profile code, not FFlags. Paste it into the Import profile box above.', 10, 'alert')
+			slinky:notify('Night Blade', 'That is a profile code, not FFlags. Paste it into the Import profile box above.', 10, 'alert')
 			return
 		end
 		local payload = decoded
@@ -9444,7 +9124,7 @@ function build.lists()
 		end
 
 		if countFlags(payload) <= 0 then
-			slinky:notify('M2DUELS', 'That JSON has no flags in it.', 10, 'alert')
+			slinky:notify('Night Blade', 'That JSON has no flags in it.', 10, 'alert')
 			return
 		end
 
@@ -9465,7 +9145,7 @@ function build.lists()
 		ensureFolder(FFLAG_FOLDER)
 		local ok, err = writeJson(fflagPath(target), flags)
 		if not ok then
-			slinky:notify('M2DUELS', 'Could not save to '..target..', '..tostring(err), 10, 'alert')
+			slinky:notify('Night Blade', 'Could not save to '..target..', '..tostring(err), 10, 'alert')
 			return
 		end
 
@@ -9476,13 +9156,13 @@ function build.lists()
 
 		local label = '<font color="'..ui.hex(theme.Accent())..'">'..target..'</font>'
 		if target ~= selectedFFlag then
-			slinky:notify('M2DUELS', 'Added '..added..' flag'..(added == 1 and '' or 's')..(changed > 0 and ' and updated '..changed or '')
+			slinky:notify('Night Blade', 'Added '..added..' flag'..(added == 1 and '' or 's')..(changed > 0 and ' and updated '..changed or '')
 				..' in '..label..'. Apply it from its card to use them.', 10)
 			return
 		end
 
 		applyFFlags(true, function(result)
-			slinky:notify('M2DUELS',
+			slinky:notify('Night Blade',
 				'Added '..added..' flag'..(added == 1 and '' or 's')..
 				(changed > 0 and ' and updated '..changed or '')..
 				' in '..label..' -- applied '..(result.Total - result.Skipped - result.Failed)..' of '..result.Total..
@@ -9491,7 +9171,6 @@ function build.lists()
 		end, flags)
 	end
 
-	
 
  
 	fflags.cardActions = {
@@ -9500,9 +9179,9 @@ function build.lists()
 		folder = function(name)
 			local path = fflagPath(name)
 			if setClipboard(path) then
-				slinky:notify('M2DUELS', 'Copied <font color="'..ui.hex(theme.Accent())..'">'..path..'</font> -- it is inside your executor\'s workspace folder.', 8)
+				slinky:notify('Night Blade', 'Copied <font color="'..ui.hex(theme.Accent())..'">'..path..'</font> -- it is inside your executor\'s workspace folder.', 8)
 			else
-				slinky:notify('M2DUELS', 'The FFlags profile is at '..path..' inside your executor\'s workspace folder.', 8)
+				slinky:notify('Night Blade', 'The FFlags profile is at '..path..' inside your executor\'s workspace folder.', 8)
 			end
 		end
 	}
@@ -9540,7 +9219,6 @@ function build.lists()
 		about = 'Copies the selected FFlags profile to your clipboard as a code'
 	})
 
-	
 
  
 	fflags.inline:button('Reset Current Profile', {
@@ -9555,23 +9233,22 @@ function build.lists()
 				return writeJson(fflagPath(target), {})
 			end)
 			if not ok then
-				slinky:notify('M2DUELS', 'Could not clear '..target..', '..tostring(err), 10, 'alert')
+				slinky:notify('Night Blade', 'Could not clear '..target..', '..tostring(err), 10, 'alert')
 				return
 			end
 			applyFFlags(true, nil, {})
 			fflags:change()
 
 			if emptied <= 0 then
-				slinky:notify('M2DUELS', '<font color="'..ui.hex(theme.Accent())..'">'..target..'</font> was already empty.', 5)
+				slinky:notify('Night Blade', '<font color="'..ui.hex(theme.Accent())..'">'..target..'</font> was already empty.', 5)
 				return
 			end
 
-			slinky:notify('M2DUELS', 'Cleared '..emptied..' flag'..(emptied == 1 and '' or 's')..' from <font color="'..ui.hex(theme.Accent())..'">'..target..'</font>. Flags already set stay until you restart Roblox.', 10)
+			slinky:notify('Night Blade', 'Cleared '..emptied..' flag'..(emptied == 1 and '' or 's')..' from <font color="'..ui.hex(theme.Accent())..'">'..target..'</font>. Flags already set stay until you restart Roblox.', 10)
 		end,
 		about = 'Removes every flag from the selected profile, keeping the profile itself'
 	})
 
-	
 
  
 	fflags.quarantineButton = fflags.inline:button('Clear FFlag quarantine', {
@@ -9584,23 +9261,22 @@ function build.lists()
 			end
 			if #names <= 0 then
 				fflags.showQuarantine(false)
-				slinky:notify('M2DUELS', 'No flags are quarantined.', 5)
+				slinky:notify('Night Blade', 'No flags are quarantined.', 5)
 				return
 			end
 			table.sort(names)
 			ensureFolder(FFLAG_FOLDER)
 			local ok, err = writeJson(fflagRun.Quarantine, {})
 			if not ok then
-				slinky:notify('M2DUELS', 'Could not clear '..fflagRun.Quarantine..', '..tostring(err), 10, 'alert')
+				slinky:notify('Night Blade', 'Could not clear '..fflagRun.Quarantine..', '..tostring(err), 10, 'alert')
 				return
 			end
 			fflags.showQuarantine(false)
-			slinky:notify('M2DUELS', 'Took '..#names..' flag'..(#names == 1 and '' or 's')..' out of quarantine: '..someNames(names, 8)..'. They go in again the next time a set holding them is applied.', 10)
+			slinky:notify('Night Blade', 'Took '..#names..' flag'..(#names == 1 and '' or 's')..' out of quarantine: '..someNames(names, 8)..'. They go in again the next time a set holding them is applied.', 10)
 		end,
 		about = 'Lets flags held back after Roblox closed mid-apply go in again'
 	})
 
-	
 
  
 	function fflags.showQuarantine(shown)
@@ -9615,7 +9291,6 @@ function build.lists()
 	fflags.showQuarantine(false)
 
 	
-	
 
  
 	local targets
@@ -9629,7 +9304,6 @@ function build.lists()
 	targets.update = Instance.new('BindableEvent')
 	slinky:clean(targets.update)
 end
-
 
 
 
@@ -9715,7 +9389,6 @@ function build.settings()
 	slinky.searchBar = components.searchBar()
 	slinky.categories.Main:overlayBar()
 
-	
 
  
 	
@@ -9724,7 +9397,6 @@ function build.settings()
 	slinky.multiKeybind = general:toggle('Enable Multi-Keybinding', {
 		about = 'Allows multiple keys to be bound to a module (eg. G + H)'
 	})
-	
 
 
  
@@ -9804,7 +9476,6 @@ function build.settings()
 		about = 'Removes M2DUELS from the current game'
 	})
 
-	
  
 	general:button('Reinject', {
 		clicked = function()
@@ -9827,7 +9498,6 @@ function build.settings()
 		about = 'Uninjects, deletes the pistonware folder and downloads everything again'
 	})
 
-	
 
  
 	
@@ -9852,10 +9522,8 @@ function build.settings()
 		end
 	})
 	
-	
 
  
-	
 	
 
 
@@ -9875,7 +9543,6 @@ function build.settings()
 	})
 
 	local guipane = slinky.categories.Main.settings:settingsPane('GUI')
-	
  
 	slinky.blur = guipane:toggle('Blur background', {
 		changed = function()
@@ -9891,7 +9558,6 @@ function build.settings()
 		about = "Displays a message indicating your GUI upon injecting.\nI.E. 'Press RSHIFT to open GUI'"
 	})
 
-	
  
 	guipane:toggle('Show tooltips', {
 		changed = function()
@@ -9911,7 +9577,6 @@ function build.settings()
 	})
 
 	local scaleSlider = {row = {}, value = 1}
-	
  
 	slinky.scale = guipane:toggle('Auto rescale', {
 		default = true,
@@ -9945,7 +9610,6 @@ function build.settings()
 		visible = false,
 		suffix = 'x'
 	})
-	
 	
 
  
@@ -10005,12 +9669,11 @@ function build.settings()
 				end
 			end
 			layout.request('*')
-			slinky:notify('M2DUELS', slinky.editing and 'Click a card to hide or show it, press this again when done.' or 'Done editing hidden modules.', 5)
+			slinky:notify('Night Blade', slinky.editing and 'Click a card to hide or show it, press this again when done.' or 'Done editing hidden modules.', 5)
 		end,
 		about = 'Shows every module so you can hide the ones you never use'
 	})
 
-	
  
 	guipane:button('Reset GUI positions', {
 		clicked = function()
@@ -10029,7 +9692,6 @@ function build.settings()
 	})
 	build.moveHud(guipane)
 
-	
 
  
 	
@@ -10059,7 +9721,6 @@ function build.settings()
 		sub = true
 	})
 	
-	
 
 
  
@@ -10080,7 +9741,6 @@ function build.settings()
 		about = 'Change the bind of the GUI'
 	})
 
-	
 
 
  
@@ -10095,7 +9755,6 @@ function build.settings()
 		about = 'Where notifications appear on your screen'
 	})
 
-	
 
 
 
@@ -10111,7 +9770,6 @@ function build.settings()
 		end
 	end)
 
-	
  
 	local mainPane = slinky.categories.Main.settings
 	local SCALE_PRESETS = {['Small (75%)'] = 0.75, ['Medium (100%)'] = 1, ['Large (125%)'] = 1.25}
@@ -10139,7 +9797,6 @@ function build.settings()
 		end
 	})
 
-	
 
  
 	local function syncScalePreset()
@@ -10167,7 +9824,6 @@ function build.settings()
 		return table.unpack(results, 1, results.n)
 	end
 
-	 
 	local contextActionService = cloneref(game:GetService('ContextActionService'))
 	local allowInput
 	local function applyInputBlock()
@@ -10197,8 +9853,6 @@ function build.settings()
 		end)
 	end)
 
-	
-	
 	local main = slinky.categories.Main
 	if main.guiCard then
 		if not isMobile() then
@@ -10207,7 +9861,6 @@ function build.settings()
 		slinky.menuBind.row.Visible = false
 	end
 
-	
  
 	local layoutPane = slinky.categories.Main.settings:settingsPane('Layout')
 	layoutPane:toggle('Compact', {
@@ -10232,7 +9885,6 @@ function build.settings()
 		about = 'Three columns of cards when the screen is wide enough.'
 	})
 end
-
 
 
 
@@ -10431,26 +10083,25 @@ local drawn = {}
 				end
 			end
 			if opened then
-				slinky:notify('M2DUELS', 'Opened the M2DUELS invite in Discord.', 5, 'success')
+				slinky:notify('Night Blade', 'Opened the Night Blade invite in Discord.', 5, 'success')
 			elseif copied and not isMobile() then
-				slinky:notify('M2DUELS', 'Discord is not running locally. Use the copied invite link.', 5, 'warning')
+				slinky:notify('Night Blade', 'Discord is not running locally. Use the copied invite link.', 5, 'warning')
 			elseif copied then
-				slinky:notify('M2DUELS', 'Discord invite copied to your clipboard.', 5, 'success')
+				slinky:notify('Night Blade', 'Discord invite copied to your clipboard.', 5, 'success')
 			else
-				slinky:notify('M2DUELS', 'Join the Discord at discord.gg/JdXK4QGR92', 8, 'warning')
+				slinky:notify('Night Blade', 'Join the Discord at discord.gg/JdXK4QGR92', 8, 'warning')
 			end
 			busy = false
 		end)
 	end)
-
 	
 	youtube.MouseButton1Click:Connect(function()
 		local setter = setclipboard or toclipboard
 		local copied = type(setter) == 'function' and pcall(setter, 'https://www.youtube.com/@NightScripts_Blade') or false
 		if copied then
-			slinky:notify('M2DUELS', 'YouTube link copied to your clipboard.', 5, 'success')
+			slinky:notify('Night Blade', 'YouTube link copied to your clipboard.', 5, 'success')
 		else
-			slinky:notify('M2DUELS', 'YouTube: youtube.com/@NightScripts_Blade', 8, 'warning')
+			slinky:notify('Night Blade', 'YouTube: youtube.com/@NightScripts_Blade', 8, 'warning')
 		end
 	end)
 
@@ -10474,7 +10125,6 @@ local drawn = {}
 	end))
 	task.spawn(pcall, refresh)
 end
-
 
 
 
@@ -11154,7 +10804,6 @@ function build.modOverlay()
 			motion.advance(math.huge)
 		end
 	}
-
 	
 
  
@@ -11535,7 +11184,6 @@ function build.modOverlay()
 		end
 	end
 end
-
 
 
 
@@ -12074,7 +11722,6 @@ end
 
 
 
-
  
 function build.loops()
 	slinky:clean(task.spawn(function()
@@ -12258,7 +11905,6 @@ function build.loops()
 			end
 		end)
 	end))
-
 	
 	local lockedNoteAt = 0
 	slinky:clean(slinky.menuBind.triggered:Connect(function()
@@ -12268,7 +11914,7 @@ function build.loops()
 		if slinky.menuLocked and not clickgui.Visible then
 			if os.clock() >= lockedNoteAt then
 				lockedNoteAt = os.clock() + 3
-				slinky:notify('M2DUELS', 'Still loading the BedWars modules...', 3)
+				slinky:notify('Night Blade', 'Still loading the BedWars modules...', 3)
 			end
 			return
 		end
@@ -12389,7 +12035,6 @@ end
 
 
 
-
  
 function slinky:build()
 	if not pcall(store.convert) then
@@ -12410,7 +12055,6 @@ function slinky:build()
 
 	self:ensureMenuButton()
 end
-
 
 
 
@@ -12496,7 +12140,6 @@ end
 
 
 
-
  
 function slinky:save(newProfile)
 	if not self:canSave() then return false end
@@ -12515,7 +12158,7 @@ function slinky:save(newProfile)
 	if not success then
 		if not self.saveFailed then
 			self.saveFailed = true
-			self:notify('M2DUELS', 'Failed to save your config, '..tostring(err), 10, 'alert')
+			self:notify('Night Blade', 'Failed to save your config, '..tostring(err), 10, 'alert')
 		end
 
 		return false
@@ -12536,11 +12179,10 @@ function slinky:save(newProfile)
 		return true
 	elseif not self.saveFailed then
 		self.saveFailed = true
-		self:notify('M2DUELS', 'Failed to save your config, '..tostring(settingsError or profileError), 10, 'alert')
+		self:notify('Night Blade', 'Failed to save your config, '..tostring(settingsError or profileError), 10, 'alert')
 	end
 	return false
 end
-
 
 
 
@@ -12590,8 +12232,6 @@ function slinky:requestSave()
 	return true
 end
 
-
-
 function slinky:flushSave()
 	if not self:canSave() then return false end
 	if not self.saveNeeded then return false end
@@ -12599,7 +12239,6 @@ function slinky:flushSave()
 	self.saveNeeded = nil
 	return self:requestSave()
 end
-
 
 
  
@@ -12632,9 +12271,7 @@ end
 
 
 
-
  
-
 
 
 
@@ -12649,7 +12286,6 @@ end
 function slinky:eachLegitModule()
 	return orderedModules(self.legit and self.legit.order)
 end
-
 
 
 
@@ -12675,7 +12311,6 @@ end
 
 
 
-
  
 function slinky:sortCategories()
 	if self.sortQueued then return end
@@ -12686,7 +12321,6 @@ function slinky:sortCategories()
 		pcall(sortCategoriesNow, self)
 	end)
 end
-
 
 
 
@@ -12758,7 +12392,6 @@ function slinky:unload()
 	shared.slinkyreload = nil
 	shared.SlinkyIndependent = nil
 end
-
 
 
 
@@ -12847,10 +12480,8 @@ end
 
 
 
-
  
 local object
-
 
 
 
@@ -12955,10 +12586,8 @@ end
 
 
 
-
  
 local componentChildren = setmetatable({}, {__mode = 'k'})
-
 
 
  
@@ -12991,14 +12620,12 @@ end
 
 
 
-
  
 TABS = {'Combat', 'Move', 'Visual', 'Utility', 'Kits'}
 local TAB_OF_CATEGORY = {
 	Combat = 'Combat', Blatant = 'Move', Render = 'Visual', World = 'Utility',
 	Utility = 'Utility', Inventory = 'Utility', Minigames = 'Kits', Legit = 'Visual', Overlay = 'Visual'
 }
-
 
 
 
@@ -13018,7 +12645,6 @@ layout = {
 	InnerLists = setmetatable({}, {__mode = 'k'}),
 	TabShown = {}
 }
-
 
 
  
@@ -13065,7 +12691,6 @@ local function entryMatches(entry, query)
 	end
 	return false
 end
-
 
 
 
@@ -13138,7 +12763,6 @@ function layout.place(tab)
 end
 
 
-
  
 function layout.flush()
 	if slinky.threadFix then
@@ -13168,7 +12792,6 @@ function layout.flush()
 	end
 end
 
-
  
 local function accentFor(index, step, hue, sat, val, isRainbow)
 	if isRainbow then
@@ -13181,7 +12804,6 @@ local function liveAccent(index, step)
 	local isRainbow = slinky.accent.rainbow and slinky.rainbowMode ~= nil and slinky.rainbowMode.value ~= 'Retro'
 	return accentFor(index, step, nil, nil, nil, isRainbow)
 end
-
 
 
 
@@ -13213,7 +12835,6 @@ end
 
 
 
-
  
 function ui.fitTitle(row, label)
 	label.TextTruncate = Enum.TextTruncate.AtEnd
@@ -13224,7 +12845,6 @@ function ui.fitTitle(row, label)
 	end)
 	row.ClipsDescendants = true
 end
-
 
 
 
@@ -13272,7 +12892,6 @@ function layout.CheckFits()
 		end)
 	end)
 end
-
 
 
 
@@ -13540,7 +13159,6 @@ components.keybind = function(props, children, api)
 		triggered = createSignal()
 	}
 
-	
  
 	local alwaysShown = props.module and props.cover and not isMobile()
 	local bind = ui.text(nil, {Class = 'TextButton', Text = 'NONE', Size = 12, Weight = 'Bold', Color = theme.SubText, AlignX = Enum.TextXAlignment.Center, Props = {
@@ -13562,7 +13180,6 @@ components.keybind = function(props, children, api)
 		return 'Click to bind, click again to clear\nShift-click to switch toggle/hold\n'..holdText
 	end)
 
-	
 
 
 
@@ -13588,11 +13205,9 @@ components.keybind = function(props, children, api)
 		ui.padding(holdBadge, 6, 6, 0, 0)
 	end
 
-	
  
 	local hovered = false
 	local holdState
-	
 
 
 
@@ -13645,7 +13260,6 @@ components.keybind = function(props, children, api)
 			end
 		end
 	end
-	
 
  
 	local bindHover = ui.hover(bind, function()
@@ -13688,9 +13302,7 @@ components.keybind = function(props, children, api)
 		component.row = holder
 	end
 
-	
 	local mobileRelease
-	
 
 
  
@@ -13797,7 +13409,6 @@ components.keybind = function(props, children, api)
 		end
 	end
 
-	
 	function component:destroyMobileButton()
 		local letGo = mobileRelease
 		mobileRelease = nil
@@ -13811,7 +13422,6 @@ components.keybind = function(props, children, api)
 		end
 	end
 
-	
 
 
  
@@ -13842,7 +13452,6 @@ components.keybind = function(props, children, api)
 		}
 	end
 
-	
 
 
  
@@ -13874,10 +13483,8 @@ components.keybind = function(props, children, api)
 		slinky:requestSave()
 	end
 
-	
 	function component:setColor(newColor) end
 
-	
  
 	function component:setParent(parent)
 		bindHover.Rest()
@@ -13899,7 +13506,6 @@ components.keybind = function(props, children, api)
 	end
 	layout.Binds[component] = true
 
-	
 
 
 
@@ -13933,7 +13539,6 @@ components.keybind = function(props, children, api)
 		paint()
 	end)
 
-	
  
 	if holdBadge then
 		holdBadge.MouseButton1Click:Connect(function()
@@ -13964,7 +13569,6 @@ components.keybind = function(props, children, api)
 
 	return object(component, props.name or api.name)
 end
-
 
  
 components.button = function(props, children, api)
@@ -14007,7 +13611,6 @@ components.button = function(props, children, api)
 		row = button
 	}, props.name)
 end
-
 
 
  
@@ -14095,7 +13698,6 @@ components.categoryList = function(props, children, api)
 	}
 	props.color = props.color or Color3.fromRGB(163, 230, 53)
 
-	
 
 
 
@@ -14117,7 +13719,6 @@ components.categoryList = function(props, children, api)
 		end
 		return slinky.profile
 	end
-	
 
 
 
@@ -14140,7 +13741,6 @@ components.categoryList = function(props, children, api)
 		end
 	end
 
-	
 	local window = ui.new('Frame', {
 		Name = props.name..'CategoryList',
 		BackgroundTransparency = 1,
@@ -14150,7 +13750,6 @@ components.categoryList = function(props, children, api)
 	}, layout.Hidden)
 
 	local view, listHolder, optionsHolder, inlineHolder, addvalue, addbutton
-	
 
 
 
@@ -14321,7 +13920,6 @@ components.categoryList = function(props, children, api)
 	end
 	props.changed = props.changed or function() end
 
-	
 
 
 
@@ -14354,7 +13952,6 @@ components.categoryList = function(props, children, api)
 		table.insert(self.items, profile)
 	end
 
-	
 
 
 
@@ -14444,11 +14041,11 @@ components.categoryList = function(props, children, api)
 		local refuses = isDefault or name.enabled
 		action('slinky-trash', 'Click to delete', 4, refuses and theme.TrashOff or theme.Trash, function()
 			if isDefault then
-				slinky:notify('M2DUELS', 'The default '..noun..' cannot be deleted.', 4, 'warning')
+				slinky:notify('Night Blade', 'The default '..noun..' cannot be deleted.', 4, 'warning')
 				return
 			end
 			if name.enabled then
-				slinky:notify('M2DUELS', 'Switch to another '..noun..' before deleting this one.', 4, 'warning')
+				slinky:notify('Night Blade', 'Switch to another '..noun..' before deleting this one.', 4, 'warning')
 				return
 			end
 			ui.confirm("Delete the "..noun.." '"..name.name.."'?", function()
@@ -14469,7 +14066,6 @@ components.categoryList = function(props, children, api)
 		}
 	end
 
-	
 
  
 	local function createCard(order)
@@ -14513,7 +14109,6 @@ components.categoryList = function(props, children, api)
 		return obj
 	end
 
-	
 
  
 	local function swapRow(name, order)
@@ -14559,7 +14154,6 @@ components.categoryList = function(props, children, api)
 		}
 	end
 
-	
 
  
 	local function plainRow(name, order)
@@ -14619,7 +14213,6 @@ components.categoryList = function(props, children, api)
 		return obj
 	end
 
-	
 
 
 
@@ -14751,7 +14344,6 @@ components.categoryList = function(props, children, api)
 		end
 	end
 
-	
 
 
 
@@ -14804,7 +14396,6 @@ components.categoryList = function(props, children, api)
 		end
 	end
 
-	
 
  
 	function component:save()
@@ -14841,7 +14432,6 @@ components.categoryList = function(props, children, api)
 
 	bindComponents(component, optionsHolder)
 
-	
 
 
 
@@ -14851,7 +14441,6 @@ components.categoryList = function(props, children, api)
 	}
 	bindComponents(component.inline, inlineHolder)
 
-	
 
 
 
@@ -14863,7 +14452,7 @@ components.categoryList = function(props, children, api)
 		end
 
 		if swapStyle and not usableProfileName(text) then
-			slinky:notify('M2DUELS', #text > 32
+			slinky:notify('Night Blade', #text > 32
 				and (props.tooLong or 'That is too long for a profile name. To bring in an exported profile, use the Import profile box below.')
 				or 'A '..noun..' name can only use letters, numbers, spaces, - and _.', 10, 'alert')
 			return
@@ -14877,7 +14466,7 @@ components.categoryList = function(props, children, api)
 		end
 		if exists then
 			if swapStyle then
-				slinky:notify('M2DUELS', "There is already a "..noun.." called '"..text.."'.", 5, 'warning')
+				slinky:notify('Night Blade', "There is already a "..noun.." called '"..text.."'.", 5, 'warning')
 			end
 			return
 		end
@@ -14885,7 +14474,6 @@ components.categoryList = function(props, children, api)
 		addvalue.Text = ''
 	end
 
-	
 
 
  
@@ -14905,7 +14493,6 @@ components.categoryList = function(props, children, api)
 		end)
 	end
 
-	
  
 	if view then
 		view.Header.MouseButton1Click:Connect(function()
@@ -14930,10 +14517,8 @@ components.categoryList = function(props, children, api)
 end
 
 components.color = function(props, children, api)
-	
  
 	local orangeHue, orangeSat, orangeValue = Color3.fromRGB(163, 230, 53):ToHSV()
-	
 
  
 	local component = {
@@ -14969,10 +14554,8 @@ components.color = function(props, children, api)
 		Text = ''
 	}, line)
 	ui.corner(swatch, UDim.new(1, 0))
-	
 	ui.stroke(swatch, theme.Outline, 1, 0)
 	local swatchGradient = ui.new('UIGradient', {}, swatch)
-	
  
 	local usesOpacity = props.opacity ~= nil
 	if not usesOpacity and type(props.changed) == 'function' then
@@ -14981,10 +14564,8 @@ components.color = function(props, children, api)
 	end
 	props.changed = props.changed or function() end
 
-	
 	local open
 
-	
 
  
 	local function swatchEnd(h, s, v)
@@ -14995,7 +14576,6 @@ components.color = function(props, children, api)
 		return base:Lerp(theme.Card, 0.73)
 	end
 
-	
  
 	local function rainbowSequence(h, s, v)
 		local points = {}
@@ -15022,7 +14602,6 @@ components.color = function(props, children, api)
 		swatchGradient.Transparency = NumberSequence.new(1 - component.opacity, 1 - component.opacity)
 	end
 
-	
 
  
 	local function paintPicker()
@@ -15053,7 +14632,6 @@ components.color = function(props, children, api)
 		end
 	end
 
-	
  
 	function component:save()
 		local value = store.color(self.hue, self.sat, self.value)
@@ -15069,7 +14647,6 @@ components.color = function(props, children, api)
 		return value
 	end
 
-	
 
  
 	function component:load(value)
@@ -15087,7 +14664,6 @@ components.color = function(props, children, api)
 		end
 	end
 
-	
 
 
  
@@ -15124,7 +14700,6 @@ components.color = function(props, children, api)
 
 	function component:recolor() end
 
-	
 	local function pick(h, s, v, o)
 		if component.rainbow then
 			component:flip()
@@ -15132,7 +14707,6 @@ components.color = function(props, children, api)
 		component:set(h, s, v, o)
 	end
 
-	
 
  
 	local function adjust(h, s, v, o)
@@ -15161,7 +14735,6 @@ components.color = function(props, children, api)
 		end
 	end
 
-	
 
 
 
@@ -15434,7 +15007,6 @@ components.color = function(props, children, api)
 	return object(component, props.name)
 end
 
-
  
 components.divider = function(props, children, api)
 	if props and props.name then
@@ -15457,7 +15029,6 @@ components.divider = function(props, children, api)
 		Size = UDim2.new(1, -theme.Inset * 2, 0, 1)
 	}, row)
 end
-
 
 
 
@@ -15695,7 +15266,6 @@ end
 
 
 
-
  
 components.font = function(props, children, api)
 	local fontNames = {}
@@ -15750,7 +15320,6 @@ components.font = function(props, children, api)
 
 	return object(component, props.name, 'font')
 end
-
  
 local settingsHosts = {}
 local PANE_HOSTS = {Notifications = 'Notifications'}
@@ -15765,14 +15334,12 @@ components.gui = function(props, children, api)
 		buttons = {}
 	}
 
-	
 	layout.Hidden = ui.new('Frame', {
 		Name = 'Hidden',
 		BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(theme.CardWidth, 0),
 		Visible = false
 	}, clickgui)
-	
 	local legacy = ui.new('Frame', {
 		Name = 'GUICategory',
 		BackgroundTransparency = 1,
@@ -15787,11 +15354,7 @@ components.gui = function(props, children, api)
 	}, layout.Hidden)
 	ui.list(hiddenChildren, 0)
 
-	
 	local dim = nil
-	
-	
-	
 	clickgui:GetPropertyChangedSignal('Visible'):Connect(function()
 		local pending = next(layout.Dirty)
 		if pending ~= nil and clickgui.Visible then
@@ -15799,7 +15362,6 @@ components.gui = function(props, children, api)
 		end
 	end)
 
-	
 
 
 
@@ -15827,9 +15389,7 @@ components.gui = function(props, children, api)
 		ZIndex = 1
 	}, scroller or clickgui)
 	component.row = window
-	
 	layout.Window, layout.Dim = scroller or window, dim
-	
 
  
 	local footerHolder = ui.new('Frame', {
@@ -15843,7 +15403,6 @@ components.gui = function(props, children, api)
 	local footerZoom = ui.new('UIScale', {Scale = 1}, footerHolder)
 	layout.FooterHolder = footerHolder
 
-	
 	local bar = ui.new('Frame', {
 		Name = 'TabBar',
 		BackgroundColor3 = theme.Bar,
@@ -15852,7 +15411,6 @@ components.gui = function(props, children, api)
 	}, window)
 	ui.corner(bar, UDim.new(0, 20))
 	bar.ZIndex = 5 
-	
 	local tabsFrame = ui.new('Frame', {
 		Name = 'Tabs',
 		BackgroundTransparency = 1,
@@ -15868,7 +15426,6 @@ components.gui = function(props, children, api)
 	}, tabsFrame)
 	ui.corner(activePill, UDim.new(0, 14))
 	local tabButtons = {}
-	
 
  
 	for index, name in TAB_ORDER do
@@ -15881,7 +15438,6 @@ components.gui = function(props, children, api)
 			}})
 	end
 
-	
 
  
 	bar.Active = true
@@ -15923,7 +15479,6 @@ components.gui = function(props, children, api)
 		if btn then btn.InputBegan:Connect(startBarDrag) end
 	end
 
-	
 	local pagesFrame = ui.new('Frame', {
 		Name = 'Pages',
 		BackgroundTransparency = 1,
@@ -15931,14 +15486,12 @@ components.gui = function(props, children, api)
 		Size = UDim2.new(1, 0, 1, -50)
 	}, window)
 	pagesFrame.ClipsDescendants = true 
-	
 
 
 
  
 	layout.FadePages = not isMobile()
 
-	
 
 
 
@@ -15948,16 +15501,10 @@ components.gui = function(props, children, api)
 
 
  
-	
-	
 	local scroll = {Y = 0, Max = 0, Offsets = {}}
 	layout.Scroll = scroll
-	
 	layout.Lift = 0
-	
-	
 	layout.ShiftY = 0
-	
 
 
 
@@ -15970,8 +15517,6 @@ components.gui = function(props, children, api)
 		local placed = math.floor(top - (scroller and 0 or scroll.Y) + 0.5) 
 		local y = -math.floor((math.floor(top + 0.5) - placed) / math.max(layout.Zoom or 1, 0.05) + 0.5)
 		layout.ShiftY = y
-		
-		
 		local placedBar = math.floor(top - (layout.Lift or 0) + 0.5)
 		local barY = -math.floor((math.floor(top + 0.5) - placedBar) / math.max(layout.Zoom or 1, 0.05) + 0.5)
 		if bar.Position.Y.Offset ~= barY then
@@ -15991,7 +15536,6 @@ components.gui = function(props, children, api)
 			end
 		end
 	end
-	
 
  
 	function layout.placeWindow()
@@ -16009,7 +15553,6 @@ components.gui = function(props, children, api)
 		end
 		layout.shiftShown()
 	end
-	
 
  
 	local function placeTips()
@@ -16030,14 +15573,12 @@ components.gui = function(props, children, api)
 		scroll.TipsQueued = true
 		task.defer(placeTips)
 	end
-	
 	local function tallest(height, column)
 		if column and column.Visible then
 			return math.max(height, column.AbsoluteSize.Y)
 		end
 		return height
 	end
-	
 
 
 
@@ -16110,7 +15651,6 @@ components.gui = function(props, children, api)
 			scroll.moved()
 		end
 	end
-	
 	local function runUpdate()
 		scroll.Queued = false
 		if slinky.loaded == nil then return end
@@ -16124,14 +15664,9 @@ components.gui = function(props, children, api)
 		scroll.Queued = true
 		task.defer(runUpdate)
 	end
-	
  
 	function scroll.by(delta)
 		scroll.Want = nil
-		
-		
-		
-		
 		scroll.Target = math.clamp((scroll.Target or scroll.Y) + delta, 0, scroll.Max)
 		scroll.request() 
 		if scroll.Easing then return end
@@ -16154,7 +15689,6 @@ components.gui = function(props, children, api)
 			scroll.Target = nil
 		end)
 	end
-	
  
 	local contextActions = cloneref(game:GetService('ContextActionService'))
 	function scroll.sink(on)
@@ -16172,7 +15706,6 @@ components.gui = function(props, children, api)
 	slinky:clean(function()
 		scroll.sink(false)
 	end)
-	
 
 
  
@@ -16200,7 +15733,6 @@ components.gui = function(props, children, api)
 		end))
 	end
 
-	
 
 
 
@@ -16241,7 +15773,6 @@ components.gui = function(props, children, api)
 		makePage(name)
 	end
 
-	
 	local profilesPage = ui.new('Frame', {
 		Name = 'Profiles',
 		BackgroundTransparency = 1,
@@ -16258,7 +15789,6 @@ components.gui = function(props, children, api)
 	layout.Pages.Profiles = {Frame = profilesPage, List = profilesList}
 
 	local currentTab = 'Combat'
-	
 	local hiddenTabs = {Kits = game.PlaceId == 6872265039 or nil}
 	local function visibleTabs()
 		local list = {}
@@ -16269,7 +15799,6 @@ components.gui = function(props, children, api)
 		end
 		return list
 	end
-	
 
 
 
@@ -16302,14 +15831,12 @@ components.gui = function(props, children, api)
 		scroll.request()
 	end
 
-	
 
 
 
 
  
 	layout.TabMotion = {Owner = activePill, X = 0, Target = 0, Index = 1, Slots = 1}
-	
 
 
 
@@ -16362,7 +15889,6 @@ components.gui = function(props, children, api)
 			pagesFrame.ClipsDescendants = true 
 		end
 	end
-	
 
  
 	function layout.FinishTabMotion(keepOpen)
@@ -16373,14 +15899,12 @@ components.gui = function(props, children, api)
 	end
 	ui.whenShut(layout.FinishTabMotion)
 
-	
 
 
 
 
  
 	layout.OpenMotion = {Owner = window, T = 0}
-	
 
 
  
@@ -16427,7 +15951,6 @@ components.gui = function(props, children, api)
 	function layout.FinishOpenMotion()
 		ui.anim.stop(window, true)
 	end
-	
 
  
 	function layout.MenuShown(open)
@@ -16445,7 +15968,6 @@ components.gui = function(props, children, api)
 		end
 	end
 
-	
 
 
  
@@ -16486,7 +16008,6 @@ components.gui = function(props, children, api)
 	end
 	component.selectTab = selectTab
 
-	
 
  
 	local function layoutTabs()
@@ -16524,7 +16045,6 @@ components.gui = function(props, children, api)
 	end
 	layoutTabs()
 
-	
  
 	for name, button in tabButtons do
 		button.MouseButton1Click:Connect(function()
@@ -16538,7 +16058,6 @@ components.gui = function(props, children, api)
 		end)
 	end
 
-	
 
 
 
@@ -16820,19 +16339,15 @@ components.gui = function(props, children, api)
 			end
 		end)
 	end
-	
 	layoutTabs()
 
-	
 
 
 
 
  
 	local zoom = ui.new('UIScale', {Scale = 1}, window)
-	
 	local NARROW, WIDE = 876, 1476
-	
 
 
 
@@ -16901,7 +16416,6 @@ components.gui = function(props, children, api)
 	end
 	component.resize = resize
 
-	
 	local function staticCard(name, tooltip)
 		local view = ui.card({Name = name..'Card', Display = name, Tooltip = tooltip, ChildrenName = name..'Settings'})
 		local expanded = false
@@ -16935,7 +16449,6 @@ components.gui = function(props, children, api)
 
 	function component:recolor(hue, sat, val, isRainbow) end
 
-	
 	function component:load(entry)
 		local x, y = store.spot(entry.__pos)
 		if x then
@@ -16960,7 +16473,6 @@ components.gui = function(props, children, api)
 
 	return object(component, 'Main')
 end
-
 
 components.guiButton = function(props, children, api)
 	local component = {
@@ -17029,7 +16541,6 @@ components.guiSlider = function(props, children, api)
 		Text = ''
 	}, line)
 	ui.corner(swatch, UDim.new(1, 0))
-	
 	ui.stroke(swatch, theme.Outline, 1, 0)
 	local swatchGradient = ui.new('UIGradient', {}, swatch)
 	addTooltip(line, 'The colour switches, sliders and highlights use')
@@ -17073,7 +16584,6 @@ components.guiSlider = function(props, children, api)
 	local reset = ui.text(presets, {Class = 'TextButton', Text = 'RESET', Size = 12, Weight = 'Bold', Color = theme.SubText, AlignX = Enum.TextXAlignment.Center, Props = {
 		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -theme.Inset, 0.5, 0), Size = UDim2.fromOffset(52, 24)
 	}})
-	
 	ui.hover(reset, function()
 		reset.TextColor3 = theme.Lit
 	end, function()
@@ -17082,8 +16592,6 @@ components.guiSlider = function(props, children, api)
 	reset.MouseButton1Click:Connect(function()
 		component:set(nil, nil, nil, 2)
 	end)
-	
-	
 	local copy = ui.text(presets, {Class = 'TextButton', Text = 'COPY', Size = 12, Weight = 'Bold', Color = theme.SubText, AlignX = Enum.TextXAlignment.Center, Props = {
 		AnchorPoint = Vector2.new(1, 0.5), AutomaticSize = Enum.AutomaticSize.X, Position = UDim2.new(1, -theme.Inset - 56, 0.5, 0), Size = UDim2.fromOffset(52, 24)
 	}})
@@ -17107,7 +16615,6 @@ components.guiSlider = function(props, children, api)
 		end)
 	end)
 
-	
  
 	local function pickerTrack(name, gradientColor, value)
 		local row = ui.row(picker, {}, 26)
@@ -17171,7 +16678,6 @@ components.guiSlider = function(props, children, api)
 	props.changed = props.changed or function() end
 	local rainbowthread
 
-	
  
 	local function paint()
 		local base = Color3.fromHSV(component.hue, component.sat, component.value)
@@ -17189,7 +16695,6 @@ components.guiSlider = function(props, children, api)
 		end
 	end
 
-	
 	function component:load(value)
 		if type(value) ~= 'table' then return end
 		if (self.rainbow and true or false) ~= (value.rainbow == true) then
@@ -17215,7 +16720,6 @@ components.guiSlider = function(props, children, api)
 		return value
 	end
 
-	
 
 
  
@@ -17302,7 +16806,6 @@ components.guiSlider = function(props, children, api)
 		component:flip()
 	end)
 
-	
 
  
 	hexbox.FocusLost:Connect(function(enter)
@@ -17336,7 +16839,6 @@ components.guiSlider = function(props, children, api)
 	return object(component, props.name)
 end
 
-
 components.imageToggle = function(props, children, api)
 	local component = {
 		kind = 'imageToggle',
@@ -17369,7 +16871,6 @@ components.imageToggle = function(props, children, api)
 
 	return object(component, props.name)
 end
-
 
 
 
@@ -17578,7 +17079,6 @@ function ui.colorModal(opts)
 end
 
 
-
  
 function ui.itemCatalog(source)
 	local list, seen = {}, {}
@@ -17612,7 +17112,6 @@ function ui.itemCatalog(source)
 	end)
 	return list
 end
-
 
 
 
@@ -17775,7 +17274,6 @@ end
 
 
 
-
  
 components.itemList = function(props, children, api)
 	local defaultColor = typeof(props.defaultColor) == 'Color3' and props.defaultColor or Color3.fromRGB(255, 0, 0)
@@ -17786,7 +17284,6 @@ components.itemList = function(props, children, api)
 		items = {},
 		colors = {}
 	}
-	
 	component.active = component.items
 	props.changed = props.changed or function() end
 
@@ -17800,7 +17297,6 @@ components.itemList = function(props, children, api)
 	component.row = itemlist
 	ui.rowLabel(itemlist, {label = props.label or ui.prettify(props.name)})
 	addTooltip(itemlist, props.about)
-	
  
 	local box = ui.pill(itemlist, {
 		Class = 'Frame',
@@ -17822,11 +17318,9 @@ components.itemList = function(props, children, api)
 		add.TextColor3 = theme.SubText
 	end)
 
-	
 	local names = {}
 	local namesTried = -math.huge
 	local rows, squares = {}, {}
-	
 	local colorOpen
 
 	local function learnNames()
@@ -17869,7 +17363,6 @@ components.itemList = function(props, children, api)
 		end
 	end
 
-	
 
 
  
@@ -17956,7 +17449,6 @@ components.itemList = function(props, children, api)
 		itemlist.Size = UDim2.new(1, 0, 0, height + 7)
 	end
 
-	
  
 	local function rehoverSoon()
 		task.defer(function()
@@ -18034,8 +17526,6 @@ components.itemList = function(props, children, api)
 		return items
 	end
 
-	
-	
 	local function parse(value)
 		local entries = {}
 		if type(value) ~= 'table' then return entries end
@@ -18067,7 +17557,6 @@ components.itemList = function(props, children, api)
 		return entries
 	end
 
-	
 
  
 	function component:load(value)
@@ -18087,7 +17576,6 @@ components.itemList = function(props, children, api)
 		task.spawn(props.changed, self)
 	end
 
-	
  
 	function component:openSearch()
 		local catalog, renamed = learnNames()
@@ -18131,7 +17619,6 @@ components.itemList = function(props, children, api)
 
 	return object(component, props.name)
 end
-
 
 
 
@@ -18304,7 +17791,6 @@ components.legitModule = function(props, children, api)
 end
 
 
-
  
 components.legitWindow = function(props, children, api)
 	local component = {
@@ -18339,7 +17825,6 @@ components.legitWindow = function(props, children, api)
 
 	return object(component, 'legit', 'legitWindow')
 end
-
 
 
 
@@ -18472,7 +17957,7 @@ components.module = function(props, children, api)
 		end
 
 		if not quiet and slinky.loaded and not slinky.applying and slinky.toggleNotifications and slinky.toggleNotifications.enabled then 
-			slinky:notify('M2DUELS', (self.enabled and 'Enabled ' or 'Disabled ')..(self.label or props.name), 2)
+			slinky:notify('Night Blade', (self.enabled and 'Enabled ' or 'Disabled ')..(self.label or props.name), 2)
 		end
 
 		if not self.enabled then
@@ -18621,7 +18106,6 @@ end
 
 
 
-
  
 function ui.dragBy(handle, target, enabled)
 	return handle.InputBegan:Connect(function(input)
@@ -18652,7 +18136,6 @@ function ui.dragBy(handle, target, enabled)
 		end)
 	end)
 end
-
 
 
 
@@ -18913,7 +18396,6 @@ components.overlay = function(props, children, api)
 	return object(store.built(component))
 end
 
-
 components.overlayBar = function(props, children, api)
 	local component = {
 		kind = 'overlayBar',
@@ -18932,7 +18414,6 @@ components.overlayBar = function(props, children, api)
 
 	return object(component, 'overlays')
 end
-
 
  
 components.searchBar = function(props, children, api)
@@ -18988,7 +18469,6 @@ end
 
 
 
-
  
 local function sliderText(value, suffix, decimal)
 	local places = math.max(0, math.floor(math.log10(decimal or 1) + 0.5))
@@ -19007,7 +18487,6 @@ local function sliderText(value, suffix, decimal)
 end
 
 
-
  
 function ui.sliderTyped(text, props, low, high)
 	text = tostring(text or ''):gsub(',', '.')
@@ -19020,14 +18499,12 @@ function ui.sliderTyped(text, props, low, high)
 	return math.clamp(math.floor(number * step + 0.5) / step, low, high)
 end
 
-
  
 function ui.startSliderEdit(box, value)
 	box.PlaceholderText = tostring(value)
 	box.Text = ''
 	box:CaptureFocus()
 end
-
 
 
 
@@ -19243,7 +18720,6 @@ end
 
 
 
-
  
 components.targets = function(props, children, api)
 	local component = {
@@ -19387,7 +18863,6 @@ components.targets = function(props, children, api)
 	return object(component, 'Targets')
 end
 
-
  
 components.targetsButton = function(props, children, api)
 	local component = {
@@ -19449,7 +18924,6 @@ components.targetsButton = function(props, children, api)
 
 	return object(component, props.text)
 end
-
 
 
 
@@ -19551,7 +19025,6 @@ end
 
 
 
-
  
 components.textbox = function(props, children, api)
 	local component = {
@@ -19641,7 +19114,6 @@ components.textbox = function(props, children, api)
 
 	return object(component, props.name)
 end
-
 
 
 
@@ -19844,7 +19316,6 @@ components.list = function(props, children, api)
 end
 
 
-
  
 components.toggle = function(props, children, api)
 	local component = {
@@ -19913,11 +19384,8 @@ components.toggle = function(props, children, api)
 		self.enabled = not self.enabled
 		switch:Set(self.enabled, liveAccent(self.index))
 
-		
-		
-		
 		if not quiet and slinky.loaded and not slinky.applying and slinky.settingToggleNotifications and slinky.settingToggleNotifications.enabled then
-			slinky:notify('M2DUELS', (self.enabled and 'Enabled ' or 'Disabled ') .. (props.label or props.name), 2)
+			slinky:notify('Night Blade', (self.enabled and 'Enabled ' or 'Disabled ') .. (props.label or props.name), 2)
 		end
 
 		props.changed(self.enabled)
@@ -19936,7 +19404,6 @@ components.toggle = function(props, children, api)
 
 	return object(component)
 end
-
 
 
 
@@ -20265,7 +19732,6 @@ end
 
 
 
-
  
 slinky.components = setmetatable(components, {
 	__newindex = function(self, key, create)
@@ -20442,26 +19908,24 @@ end
 
 local function m2EspRole(player)
 	for _, key in ipairs({'Role', 'role', 'GameRole', 'CharacterRole', 'PlayerRole'}) do
-		local ok, val = pcall(function() return player:GetAttribute(key) end)
-		if ok and val ~= nil then
+		local val = player:GetAttribute(key)
+		if val ~= nil then
 			local role = m2RoleFromText(tostring(val))
 			if role then return role end
 		end
 	end
-	local okA, attrsP = pcall(function() return player:GetAttributes() end)
-	if okA and type(attrsP) == 'table' then
-		for _, v in pairs(attrsP) do
-			if type(v) == 'string' then
-				local rA = m2RoleFromText(v)
-				if rA then return rA end
-			end
+	local attrsP = player:GetAttributes()
+	for _, v in pairs(attrsP) do
+		if type(v) == 'string' then
+			local rA = m2RoleFromText(v)
+			if rA then return rA end
 		end
 	end
 	local char = player.Character
 	if char then
 		for _, key in ipairs({'Role', 'role', 'GameRole', 'CharacterRole', 'PlayerRole'}) do
-			local ok2, val2 = pcall(function() return char:GetAttribute(key) end)
-			if ok2 and val2 ~= nil then
+			local val2 = char:GetAttribute(key)
+			if val2 ~= nil then
 				local role2 = m2RoleFromText(tostring(val2))
 				if role2 then return role2 end
 			end
@@ -20484,13 +19948,11 @@ local function m2EspRole(player)
 		end
 	end
 	if char then
-		local okC, attrsC = pcall(function() return char:GetAttributes() end)
-		if okC and type(attrsC) == 'table' then
-			for _, v in pairs(attrsC) do
-				if type(v) == 'string' then
-					local r4 = m2RoleFromText(v)
-					if r4 then return r4 end
-				end
+		local attrsC = char:GetAttributes()
+		for _, v in pairs(attrsC) do
+			if type(v) == 'string' then
+				local r4 = m2RoleFromText(v)
+				if r4 then return r4 end
 			end
 		end
 	end
@@ -20522,15 +19984,22 @@ local function m2EspRoleColor(role, active)
 end
 
 local function m2ComputeRoles()
+	local now = tick()
+	if m2.roleCache and now - (m2.roleCacheAt or 0) <= 1 then
+		return m2.roleCache, m2.roleCacheActive
+	end
 	local roles = {}
 	local active = false
 	for _, player in ipairs(m2Players:GetPlayers()) do
-		local role = m2EspRole(player)
-		roles[player] = role
-		if role == 'Murderer' or role == 'Sheriff' or role == 'Hero' then
-			active = true
+		local ok, role = pcall(m2EspRole, player)
+		if ok then
+			roles[player] = role
+			if role == 'Murderer' or role == 'Sheriff' or role == 'Hero' then
+				active = true
+			end
 		end
 	end
+	m2.roleCache, m2.roleCacheActive, m2.roleCacheAt = roles, active, now
 	return roles, active
 end
 
@@ -20553,9 +20022,22 @@ pcall(function()
 	end
 end)
 
+pcall(function()
+	if type(isfile) == 'function' and type(readfile) == 'function' and isfile('M2DUELS Config/spin-speed.txt') then
+		local ok, text = pcall(readfile, 'M2DUELS Config/spin-speed.txt')
+		if ok then
+			local v = tonumber(text)
+			if v then m2.spinSpeed = math.clamp(math.floor(v + 0.5), 60, 3600) end
+		end
+	end
+end)
+
 local function m2EspRefresh()
 	local lp = m2Players.LocalPlayer
 	local roles, roundActive = m2ComputeRoles()
+	m2.roleCache = roles
+	m2.roleCacheActive = roundActive
+	m2.roleCacheAt = tick()
 	for _, player in ipairs(m2Players:GetPlayers()) do
 		if player ~= lp then
 			local char = player.Character
@@ -21602,25 +21084,25 @@ end
 local function m2SetCustomChat(on)
 	_lHWvUQwWGrZ.CustomChat.Value = on == true
 	local ok, err = pcall(nbChatApply)
-	if not ok then pcall(function() AlSploitGui:notify('M2DUELS', 'CustomChat error: ' .. tostring(err), 20) end) end
+	if not ok then pcall(function() AlSploitGui:notify('Night Blade', 'CustomChat error: ' .. tostring(err), 20) end) end
 end
 
 local function m2SetShowFps(on)
 	_lHWvUQwWGrZ.ShowFPS.Value = on == true
 	local ok, err = pcall(nbStatsApply)
-	if not ok then pcall(function() AlSploitGui:notify('M2DUELS', 'Stats error: ' .. tostring(err), 20) end) end
+	if not ok then pcall(function() AlSploitGui:notify('Night Blade', 'Stats error: ' .. tostring(err), 20) end) end
 end
 
 local function m2SetShowPing(on)
 	_lHWvUQwWGrZ.ShowPing.Value = on == true
 	local ok, err = pcall(nbStatsApply)
-	if not ok then pcall(function() AlSploitGui:notify('M2DUELS', 'Stats error: ' .. tostring(err), 20) end) end
+	if not ok then pcall(function() AlSploitGui:notify('Night Blade', 'Stats error: ' .. tostring(err), 20) end) end
 end
 
 local function m2SetRadar(on)
 	_lHWvUQwWGrZ.Radar.Value = on == true
 	local ok, err = pcall(nbRadarApply)
-	if not ok then pcall(function() AlSploitGui:notify('M2DUELS', 'Radar error: ' .. tostring(err), 20) end) end
+	if not ok then pcall(function() AlSploitGui:notify('Night Blade', 'Radar error: ' .. tostring(err), 20) end) end
 end
 
 local m2Ws = game:GetService('Workspace')
@@ -21799,39 +21281,47 @@ local function m2SetWalkFling(on)
 	end
 	m2IYNoclip()
 	m2WalkFlingFlag = true
-	if m2.walkFlingLoopOn then return end
+	if m2.walkFlingLoopOn then
+		if m2.walkFlingLastTick and tick() - m2.walkFlingLastTick < 2.5 then return end
+		m2.walkFlingLoopOn = false
+	end
 	m2.walkFlingLoopOn = true
+	m2.walkFlingLastTick = tick()
 	task.spawn(function()
+		pcall(function()
+		local vel, movel = nil, 0.1
 		repeat
 			m2Run.Heartbeat:Wait()
+			m2.walkFlingLastTick = tick()
 			local character = speaker.Character
 			local root = m2IYGetRoot(character)
-			local vel, movel = nil, 0.1
 			while m2WalkFlingFlag and not (character and character.Parent and root and root.Parent) do
 				m2Run.Heartbeat:Wait()
+				m2.walkFlingLastTick = tick()
 				character = speaker.Character
 				root = m2IYGetRoot(character)
 			end
 			if not m2WalkFlingFlag then break end
-			vel = root.Velocity
-			root.Velocity = vel * (m2.walkFlingStrength or 10000) + Vector3.new(0, m2.walkFlingStrength or 10000, 0)
+			vel = root.AssemblyLinearVelocity
+			root.AssemblyLinearVelocity = vel * (m2.walkFlingStrength or 10000) + Vector3.new(0, m2.walkFlingStrength or 10000, 0)
 			m2Run.RenderStepped:Wait()
 			if character and character.Parent and root and root.Parent then
-				root.Velocity = vel
+				root.AssemblyLinearVelocity = vel
 			end
 			m2Run.Stepped:Wait()
 			if m2WalkFlingFlag and character and character.Parent and root and root.Parent then
-				root.Velocity = vel + Vector3.new(0, movel, 0)
+				root.AssemblyLinearVelocity = vel + Vector3.new(0, movel, 0)
 				movel = movel * -1
 			end
 		until m2WalkFlingFlag == false
+		end)
 		m2.walkFlingLoopOn = false
 	end)
 end
 
 -- Teleport helpers: to player / to lobby / to currently selected map (checks if any map is selected)
 local function m2Notify(text)
-	pcall(function() AlSploitGui:notify('M2DUELS', text, 2) end)
+	pcall(function() AlSploitGui:notify('Night Blade', text, 2) end)
 end
 
 local function m2MyRoot()
@@ -21846,6 +21336,21 @@ local function m2TeleportRoot(pos)
 		m2Notify('No character')
 		return false
 	end
+	pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local ignore = {}
+		local lp = m2Players.LocalPlayer
+		if lp and lp.Character then table.insert(ignore, lp.Character) end
+		for _, pl in ipairs(m2Players:GetPlayers()) do
+			if pl.Character then table.insert(ignore, pl.Character) end
+		end
+		params.FilterDescendantsInstances = ignore
+		local hit = m2Ws:Raycast(pos + Vector3.new(0, 30, 0), Vector3.new(0, -80, 0), params)
+		if hit and hit.Position.Y >= pos.Y - 10 and hit.Position.Y <= pos.Y + 6 then
+			pos = Vector3.new(pos.X, hit.Position.Y + 3, pos.Z)
+		end
+	end)
 	root.CFrame = CFrame.new(pos) * (root.CFrame - root.CFrame.Position)
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.AssemblyAngularVelocity = Vector3.zero
@@ -22052,8 +21557,13 @@ local function m2FindLobbySpawnCFrame()
 	local ws = game:GetService('Workspace')
 	local lobbyRec = ws:FindFirstChild('Lobby', true)
 	if lobbyRec then
-		local cfRec = m2SpawnPosIn(lobbyRec)
-		if cfRec then return cfRec end
+		local bestRec = lobbyRec:IsA('SpawnLocation') and lobbyRec or nil
+		for _, d in ipairs(lobbyRec:GetDescendants()) do
+			if d:IsA('SpawnLocation') and (not bestRec or d.Position.Y > bestRec.Position.Y) then
+				bestRec = d
+			end
+		end
+		if bestRec then return bestRec.CFrame.Position end
 	end
 	for _, name in ipairs({'Lobby', 'LOBBY', 'LobbyMap', 'WaitingLobby', 'Spawn', 'Spawns'}) do
 		local f = ws:FindFirstChild(name)
@@ -22085,11 +21595,15 @@ local function m2FindLobbySpawnCFrame()
 		end
 		return false
 	end
+	local bestLobbySpawn = nil
 	for _, sp in ipairs(spawns) do
 		if pathOf(sp):lower():find('lobby', 1, true) then
-			return sp.CFrame.Position
+			if not bestLobbySpawn or sp.Position.Y > bestLobbySpawn.Position.Y then
+				bestLobbySpawn = sp
+			end
 		end
 	end
+	if bestLobbySpawn then return bestLobbySpawn.CFrame.Position end
 	local mapRoot = m2CurrentMapRoot()
 	local mapsFolder = ws:FindFirstChild('Maps') or ws:FindFirstChild('MapFolder')
 	for _, sp in ipairs(spawns) do
@@ -22690,6 +22204,751 @@ local function m2AddKillAll()
 	return mod
 end
 
+local function m2PlayerHasGunEquipped()
+	local lp = m2Players.LocalPlayer
+	local char = lp and lp.Character
+	if not char then return false end
+	for _, t in ipairs(char:GetChildren()) do
+		if t:IsA('Tool') then
+			local n = t.Name:lower()
+			if n:find('gun', 1, true) or n:find('pistol', 1, true) or n:find('revolver', 1, true) then return true end
+		end
+	end
+	return false
+end
+
+local function m2PlayerHasKnifeEquipped()
+	local lp = m2Players.LocalPlayer
+	local char = lp and lp.Character
+	if not char then return false end
+	for _, t in ipairs(char:GetChildren()) do
+		if t:IsA('Tool') then
+			local n = t.Name:lower()
+			if n:find('knife', 1, true) or n:find('dagger', 1, true) or n:find('blade', 1, true) then return true end
+		end
+	end
+	return false
+end
+
+local function m2AimPoint(mode)
+	local lp = m2Players.LocalPlayer
+	if not lp then return nil end
+	local cam = m2Ws.CurrentCamera
+	if not cam then return nil end
+	local roles = m2ComputeRoles()
+	local function hasLOS(toPos)
+		local from = cam.CFrame.Position
+		local blocked = false
+		pcall(function()
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Exclude
+			local ignore = {}
+			for _, pl2 in ipairs(m2Players:GetPlayers()) do
+				if pl2.Character then table.insert(ignore, pl2.Character) end
+			end
+			params.FilterDescendantsInstances = ignore
+			local hit = m2Ws:Raycast(from, toPos - from, params)
+			if hit and (toPos - hit.Position).Magnitude > 3 then blocked = true end
+		end)
+		return not blocked
+	end
+	if mode == 'gun' then
+		local myRoot = m2MyRoot()
+		local origin = myRoot and myRoot.Position or cam.CFrame.Position
+		local bestPart, bestDist, bestHum = nil, math.huge, nil
+		local function considerNearby(pl)
+			local ch = pl.Character
+			local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+			local part = ch and (ch:FindFirstChild('UpperTorso') or ch:FindFirstChild('HumanoidRootPart'))
+			if hum and part and hum.Health > 0 then
+				local d = (part.Position - origin).Magnitude
+				if d < bestDist and hasLOS(part.Position) then
+					bestPart, bestDist, bestHum = part, d, hum
+				end
+			end
+		end
+		for _, pl in ipairs(m2Players:GetPlayers()) do
+			if pl ~= lp and roles[pl] == 'Murderer' then considerNearby(pl) end
+		end
+		if not bestPart then
+			bestDist = math.huge
+			bestHum = nil
+			for _, pl in ipairs(m2Players:GetPlayers()) do
+				if pl ~= lp then considerNearby(pl) end
+			end
+		end
+		if not bestPart then return nil end
+		local pos = bestPart.Position
+		local vel = bestPart.AssemblyLinearVelocity
+		local distFactor = math.clamp(1.12 - (bestDist / 120), 0.65, 1.05)
+		local pr = 3.0 * distFactor
+		local humState = bestHum and bestHum:GetState() or nil
+		local inAir = humState == Enum.HumanoidStateType.Jumping or humState == Enum.HumanoidStateType.Freefall or math.abs(vel.Y) > 4
+		local horizScale = inAir and 0.65 or 0.75
+		local horizOffset = Vector3.new(vel.X * horizScale, 0, vel.Z * horizScale) * (pr / 15)
+		if bestHum then
+			horizOffset = horizOffset + bestHum.MoveDirection * (pr * (inAir and 0.85 or 1.0))
+		end
+		local vertOffset = 0
+		if inAir and math.abs(vel.Y) > 4 then
+			local t = math.clamp(pr / 20, 0.03, 0.20)
+			local rawY = (vel.Y * t) - (0.5 * m2Ws.Gravity * (t * t))
+			vertOffset = (vel.Y > 0) and (rawY * 0.5) or (rawY * 0.7)
+			if vertOffset < 0 then
+				pcall(function()
+					local params = RaycastParams.new()
+					params.FilterType = Enum.RaycastFilterType.Exclude
+					local ignore = {}
+					if bestPart.Parent then table.insert(ignore, bestPart.Parent) end
+					local myChar = lp.Character
+					if myChar then table.insert(ignore, myChar) end
+					params.FilterDescendantsInstances = ignore
+					local hit = m2Ws:Raycast(pos, Vector3.new(0, vertOffset - 2.8, 0), params)
+					if hit then
+						local maxDrop = -(pos.Y - hit.Position.Y - 2.8)
+						vertOffset = math.max(vertOffset, math.min(0, maxDrop))
+					end
+				end)
+			end
+		end
+		return pos + horizOffset + Vector3.new(0, vertOffset, 0)
+	end
+	local myRoot = m2MyRoot()
+	local origin = myRoot and myRoot.Position or cam.CFrame.Position
+	local bestPart, bestDist, bestHum = nil, math.huge, nil
+	for _, pl in ipairs(m2Players:GetPlayers()) do
+		if pl ~= lp and roles[pl] ~= 'Murderer' then
+			local ch = pl.Character
+			local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+			local part = ch and (ch:FindFirstChild('UpperTorso') or ch:FindFirstChild('HumanoidRootPart'))
+			if hum and part and hum.Health > 0 then
+				local d = (part.Position - origin).Magnitude
+				if d < bestDist and hasLOS(part.Position) then
+					bestPart, bestDist, bestHum = part, d, hum
+				end
+			end
+		end
+	end
+	if not bestPart then return nil end
+	local pos = bestPart.Position
+	local vel = bestPart.AssemblyLinearVelocity
+	local t = math.clamp(bestDist / 96, 0.04, 0.75)
+	pos = pos + vel * t
+	if bestHum then
+		pos = pos + bestHum.MoveDirection * 1.65
+	end
+	return pos
+end
+
+local function m2EnsureAimHook()
+	if m2.aimHookInstalled then return true end
+	if type(hookmetamethod) ~= 'function' or type(getnamecallmethod) ~= 'function' then return false end
+	local old
+	local function aimNamecall(self, ...)
+		local args = {...}
+		local fromUs = false
+		pcall(function() if checkcaller and checkcaller() then fromUs = true end end)
+		if not fromUs then
+			local method = getnamecallmethod()
+			if method == 'FireServer' or method == 'InvokeServer' then
+				pcall(function()
+					if not (self:IsA('RemoteEvent') or self:IsA('RemoteFunction')) then return end
+					local rname = self.Name:lower()
+					if m2.silentAimOn and m2PlayerHasGunEquipped() and (rname:find('shoot', 1, true) or rname:find('gun', 1, true) or rname:find('fire', 1, true)) then
+						local tp = m2AimPoint('gun')
+						if tp then
+							for i = #args, 1, -1 do
+								if typeof(args[i]) == 'CFrame' then args[i] = CFrame.new(tp) break end
+								if typeof(args[i]) == 'Vector3' then args[i] = tp break end
+							end
+						end
+					elseif m2.knifeAimOn and m2PlayerHasKnifeEquipped() and (rname:find('knifethrown', 1, true) or rname:find('throw', 1, true) or rname:find('knifeserver', 1, true)) then
+						local tp = m2AimPoint('knife')
+						if tp then
+							local myRoot = m2MyRoot()
+							local cam2 = m2Ws.CurrentCamera
+							local myPos = myRoot and myRoot.Position or (cam2 and cam2.CFrame.Position)
+							local bestIdx, bestType, bestScore = nil, nil, math.huge
+							for i = 1, #args do
+								local vt = typeof(args[i])
+								local vpos = (vt == 'CFrame') and args[i].Position or ((vt == 'Vector3') and args[i] or nil)
+								if vpos and myPos and (vpos - myPos).Magnitude > 8 then
+									local score = (vpos - tp).Magnitude - (vpos - myPos).Magnitude * 0.5
+									if score < bestScore then bestIdx, bestType, bestScore = i, vt, score end
+								end
+							end
+							if not bestIdx then
+								for i = #args, 1, -1 do
+									local vt = typeof(args[i])
+									if vt == 'CFrame' or vt == 'Vector3' then bestIdx, bestType = i, vt break end
+								end
+							end
+							if bestIdx then
+								args[bestIdx] = (bestType == 'CFrame') and CFrame.new(tp) or tp
+							end
+						end
+					end
+				end)
+			end
+		end
+		return old(self, unpack(args))
+	end
+	local wrap = type(newcclosure) == 'function' and newcclosure or aimNamecall
+	old = hookmetamethod(game, '__namecall', wrap(aimNamecall))
+	m2.aimHookInstalled = old ~= nil
+	return m2.aimHookInstalled
+end
+
+local function m2HookWeaponService()
+	if m2.weaponServiceHooked then return end
+	pcall(function()
+		local rs = game:GetService('ReplicatedStorage')
+		local services = rs:FindFirstChild('ClientServices')
+		local mod = services and services:FindFirstChild('WeaponService')
+		if not mod then return end
+		local weapons = require(mod)
+		if type(weapons) ~= 'table' then return end
+		local wrap = type(newcclosure) == 'function' and newcclosure or function(f) return f end
+		local oldMouse = weapons.GetMouseTargetCFrame
+		local oldTarget = weapons.GetTargetPosition
+		if oldMouse then
+			weapons.GetMouseTargetCFrame = wrap(function(self, ...)
+				if m2.knifeAimOn and m2PlayerHasKnifeEquipped() then
+					local tp = m2AimPoint('knife')
+					if tp then return CFrame.new(tp) end
+				end
+				return oldMouse(self, ...)
+			end)
+		end
+		if oldTarget then
+			weapons.GetTargetPosition = wrap(function(self, ...)
+				if m2.knifeAimOn and m2PlayerHasKnifeEquipped() then
+					local tp = m2AimPoint('knife')
+					if tp then return CFrame.new(tp) end
+				end
+				return oldTarget(self, ...)
+			end)
+		end
+		m2.weaponServiceHooked = true
+	end)
+end
+
+local function m2ManualShootGun()
+	local lp = m2Players.LocalPlayer
+	local char = lp and lp.Character
+	if not char then return end
+	local gun = nil
+	for _, t in ipairs(char:GetChildren()) do
+		if t:IsA('Tool') and (t.Name == 'Gun' or t.Name == 'Revolver') then gun = t break end
+	end
+	local rem = gun and gun:FindFirstChild('Shoot')
+	local tp = m2AimPoint('gun')
+	if not (rem and tp) then return end
+	local rh = char:FindFirstChild('RightHand') or char:FindFirstChild('HumanoidRootPart')
+	if not rh then return end
+	pcall(function() rem:FireServer(CFrame.new(rh.Position), CFrame.new(tp)) end)
+end
+
+local function m2ManualThrowKnife()
+	local lp = m2Players.LocalPlayer
+	local char = lp and lp.Character
+	if not char then return end
+	local knife = nil
+	for _, t in ipairs(char:GetChildren()) do
+		if t:IsA('Tool') then
+			local n = t.Name:lower()
+			if n:find('knife', 1, true) or n:find('dagger', 1, true) or n:find('blade', 1, true) then knife = t break end
+		end
+	end
+	local handle = knife and knife:FindFirstChild('Handle')
+	local remote = knife and knife:FindFirstChildWhichIsA('RemoteEvent', true)
+	if remote then
+		local rn = remote.Name:lower()
+		if not (rn:find('knifethrown', 1, true) or rn:find('throw', 1, true) or rn:find('knifeserver', 1, true)) then remote = nil end
+	end
+	local tp = m2AimPoint('knife')
+	if not (remote and handle and tp) then return end
+	local rn = remote.Name:lower()
+	if rn:find('knifethrown', 1, true) then
+		pcall(function() remote:FireServer(handle.CFrame, CFrame.new(tp)) end)
+	elseif rn:find('knifeserver', 1, true) then
+		pcall(function() remote:FireServer(tp, handle.Position) end)
+	else
+		local hrp = char:FindFirstChild('HumanoidRootPart')
+		pcall(function() remote:FireServer(CFrame.new(tp), hrp and hrp.Position or handle.Position) end)
+	end
+end
+
+local m2AimHookedTools = {}
+local function m2HookAimTool(t)
+	if not t or not t:IsA('Tool') or m2AimHookedTools[t] then return end
+	m2AimHookedTools[t] = true
+	local n = t.Name:lower()
+	if n == 'gun' or n == 'revolver' or n:find('pistol', 1, true) then
+		t.Activated:Connect(function()
+			if m2.silentAimOn and not m2.aimHookInstalled then task.spawn(m2ManualShootGun) end
+		end)
+	elseif n == 'knife' or n == 'blade' or n:find('dagger', 1, true) then
+		t.Deactivated:Connect(function()
+			if m2.knifeAimOn and not m2.aimHookInstalled and not m2.weaponServiceHooked then task.spawn(m2ManualThrowKnife) end
+		end)
+	end
+end
+
+local function m2WatchAimTools()
+	if m2.aimWatchInstalled then return end
+	m2.aimWatchInstalled = true
+	local lp = m2Players.LocalPlayer
+	if not lp then return end
+	local function watchChar(c)
+		if not c then return end
+		for _, t in ipairs(c:GetChildren()) do m2HookAimTool(t) end
+		c.ChildAdded:Connect(m2HookAimTool)
+	end
+	if lp.Character then watchChar(lp.Character) end
+	lp.CharacterAdded:Connect(watchChar)
+end
+
+local function m2SetSilentAim(on)
+	m2.silentAimOn = on == true
+	if m2.silentAimOn then
+		m2EnsureAimHook()
+		m2WatchAimTools()
+	end
+end
+
+local function m2SetKnifeThrowAim(on)
+	m2.knifeAimOn = on == true
+	if m2.knifeAimOn then
+		m2EnsureAimHook()
+		m2HookWeaponService()
+		m2WatchAimTools()
+	end
+end
+
+local function m2QueueHubOnTeleport()
+	local env = getgenv and getgenv()
+	local q = queue_on_teleport or (env and env.queue_on_teleport) or (env and env.syn and env.syn.queue_on_teleport)
+	if type(q) ~= 'function' then
+		m2Notify('queue_on_teleport unavailable')
+		return false
+	end
+	local function queueCode(code)
+		local ok = pcall(q, code)
+		if not ok then
+			m2Notify('queue_on_teleport failed')
+			return false
+		end
+		return true
+	end
+	local src = env and type(env.M2DUELSSource) == 'string' and env.M2DUELSSource or nil
+	if src and #src > 1000 then
+		return queueCode(src)
+	end
+	local snippet = [==[
+task.wait(0.5)
+local src = nil
+local function tryRead(path)
+	if src or type(path) ~= 'string' then return end
+	local ok, t = pcall(readfile, path)
+	if ok and type(t) == 'string' and #t > 1000 then src = t end
+end
+local function looksM2(f)
+	if type(f) ~= 'string' then return false end
+	local l = f:lower()
+	return (l:find('m2duels', 1, true) ~= nil or l:find('mm2', 1, true) ~= nil) and l:find('.txt', 1, true) ~= nil
+end
+for attempt = 1, 3 do
+	if src then break end
+	tryRead('mm2.txt')
+	tryRead('mm2/mm2.txt')
+	tryRead('M2DUELS.txt')
+	tryRead('m2duels.txt')
+	tryRead('M2DUELS/M2DUELS.txt')
+	if not src and type(listfiles) == 'function' then
+		pcall(function()
+			for _, f in ipairs(listfiles('.')) do
+				if looksM2(f) then tryRead(f) end
+				if not src and type(isfolder) == 'function' then
+					local okF, isF = pcall(isfolder, f)
+					if okF and isF then
+						local okL, files = pcall(listfiles, f)
+						if okL and type(files) == 'table' then
+							for _, sf in ipairs(files) do
+								if looksM2(sf) then tryRead(sf) end
+							end
+						end
+					end
+				end
+				if src then break end
+			end
+		end)
+	end
+	if not src then task.wait(1) end
+end
+if src then pcall(function() loadstring(src)() end) end
+]==]
+	return queueCode(snippet)
+end
+
+local function m2ServerHop()
+	m2Notify('Server hopping...')
+	task.spawn(function()
+		local ts = game:GetService('TeleportService')
+		local http = game:GetService('HttpService')
+		local placeId = game.PlaceId
+		local myJob = tostring(game.JobId)
+		local candidates = {}
+		local seen = {}
+		local function addCandidate(jobId, playing, maxPlayers)
+			if not jobId then return end
+			jobId = tostring(jobId)
+			if jobId == '' or jobId == myJob or seen[jobId] then return end
+			if type(playing) == 'number' and type(maxPlayers) == 'number' and maxPlayers > 0 and playing >= maxPlayers then return end
+			seen[jobId] = true
+			table.insert(candidates, jobId)
+		end
+		local function decodeBody(body)
+			if type(body) ~= 'string' or body == '' then return nil end
+			local ok, dec = pcall(function() return http:JSONDecode(body) end)
+			if ok and type(dec) == 'table' and type(dec.data) == 'table' then return dec end
+			return nil
+		end
+		local reqFn = nil
+		pcall(function()
+			local env = getgenv and getgenv()
+			reqFn = (type(request) == 'function' and request)
+				or (env and type(env.request) == 'function' and env.request)
+				or (env and env.syn and type(env.syn.request) == 'function' and env.syn.request)
+				or (type(http_request) == 'function' and http_request)
+				or (type(httprequest) == 'function' and httprequest)
+		end)
+		local function fetchUrl(url)
+			if reqFn then
+				local ok, res = pcall(reqFn, {Url = url, Method = 'GET', Headers = {['User-Agent'] = 'Mozilla/5.0'}})
+				if ok and type(res) == 'table' then
+					local dec = decodeBody(res.Body or res.body)
+					if dec then return dec end
+				end
+			end
+			local ok, res = pcall(function() return http:RequestAsync({Url = url, Method = 'GET'}) end)
+			if ok and type(res) == 'table' then
+				local dec = decodeBody(res.Body or res.body)
+				if dec then return dec end
+			end
+			local dec = decodeBody(nil)
+			pcall(function() dec = decodeBody(game:HttpGet(url)) end)
+			if dec then return dec end
+			pcall(function() dec = decodeBody(http:GetAsync(url)) end)
+			return dec
+		end
+		local cursor = nil
+		for page = 1, 3 do
+			local url = 'https://games.roblox.com/v1/games/' .. placeId .. '/servers/Public?sortOrder=Desc&limit=100&excludeFullGames=true' .. (cursor and ('&cursor=' .. cursor) or '')
+			local decoded = fetchUrl(url)
+			if not decoded then break end
+			for _, srv in ipairs(decoded.data) do
+				addCandidate(srv.id or srv.jobId or srv.JobId, srv.playing or srv.players, srv.maxPlayers or srv.capacity)
+			end
+			cursor = decoded.nextPageCursor
+			if not cursor or cursor == '' then break end
+			task.wait(0.3)
+		end
+		if #candidates == 0 then
+			local servers = nil
+			pcall(function() servers = ts:GetServerList(placeId, 100) end)
+			if type(servers) ~= 'table' then
+				pcall(function() servers = ts:GetServerList(placeId) end)
+			end
+			if type(servers) == 'table' then
+				for _, srv in ipairs(servers) do
+					if type(srv) == 'table' then
+						addCandidate(srv.id or srv.jobId or srv.JobId, srv.playing or srv.players or srv.playerCount, srv.maxPlayers or srv.capacity or srv.maxplayers)
+					end
+				end
+			end
+		end
+		if #candidates > 0 then
+			m2QueueHubOnTeleport()
+			local usedJobs = {}
+			local hopFailed = false
+			local failConn = nil
+			pcall(function()
+				failConn = ts.TeleportInitFailed:Connect(function(player)
+					if player == nil or player == m2Players.LocalPlayer then hopFailed = true end
+				end)
+			end)
+			local hopped = false
+			for attempt = 1, 5 do
+				local pool = {}
+				for _, id in ipairs(candidates) do
+					if not usedJobs[id] then table.insert(pool, id) end
+				end
+				if #pool == 0 then break end
+				local jobId = pool[math.random(1, #pool)]
+				usedJobs[jobId] = true
+				hopFailed = false
+				local ok = pcall(function() ts:TeleportToPlaceInstance(placeId, jobId, m2Players.LocalPlayer) end)
+				if ok then
+					local waited = 0
+					while waited < 6 and not hopFailed do
+						task.wait(0.25)
+						waited = waited + 0.25
+					end
+					if not hopFailed then hopped = true break end
+				end
+			end
+			if failConn then pcall(function() failConn:Disconnect() end) end
+			if not hopped then m2Notify('Server hop failed') end
+			return
+		end
+		m2Notify('No other server found')
+	end)
+end
+
+local function m2Rejoin()
+	m2QueueHubOnTeleport()
+	m2Notify('Rejoining...')
+	task.spawn(function()
+		local ts = game:GetService('TeleportService')
+		pcall(function() ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, m2Players.LocalPlayer) end)
+	end)
+end
+
+local function m2AddUtilityButtons()
+	local win = AlSploitGui.categories and AlSploitGui.categories['Utility']
+	if not win or not win.module then return end
+	local function clickModule(name, about, callback)
+		local mod = win:module(name, {
+			label = name,
+			about = about,
+			toggled = function() end,
+		})
+		if not mod then return nil end
+		local card = mod.row
+		local body = mod.frame
+		local function hideControls()
+			if not card then return end
+			for _, d in ipairs(card:GetDescendants()) do
+				if d.Name == 'Switch' or d.Name == 'Expand' then
+					pcall(function() d.Visible = false end)
+				end
+			end
+		end
+		hideControls()
+		task.defer(function()
+			task.wait(0.25)
+			hideControls()
+		end)
+		mod.flip = function()
+			task.spawn(callback)
+		end
+		local header = card and card:FindFirstChild('Header', true)
+		if header then
+			header.MouseButton2Click:Connect(function()
+				if body then body.Visible = false end
+				hideControls()
+			end)
+		end
+		return mod
+	end
+	clickModule('Server Hop', 'Join a different server.', m2ServerHop)
+	clickModule('Rejoin', 'Rejoin this server.', m2Rejoin)
+end
+
+local m2AimbotRayParams = nil
+local m2AimbotIgnoreCache = {}
+local m2AimbotIgnoreAt = 0
+
+local function m2AimbotGetRayParams()
+	if m2AimbotRayParams then return m2AimbotRayParams end
+	local ok, params = pcall(function()
+		local pp = RaycastParams.new()
+		pp.FilterType = Enum.RaycastFilterType.Exclude
+		return pp
+	end)
+	if ok then m2AimbotRayParams = params end
+	return m2AimbotRayParams
+end
+
+local function m2AimbotIgnoreList()
+	local now = tick()
+	if now - m2AimbotIgnoreAt >= 0.5 then
+		m2AimbotIgnoreAt = now
+		local ignore = {}
+		for _, pl in ipairs(m2Players:GetPlayers()) do
+			if pl.Character then table.insert(ignore, pl.Character) end
+		end
+		m2AimbotIgnoreCache = ignore
+	end
+	return m2AimbotIgnoreCache
+end
+
+local function m2AimbotRayBlocked(toPos)
+	local cam = m2Ws.CurrentCamera
+	if not cam then return false end
+	local from = cam.CFrame.Position
+	local params = m2AimbotGetRayParams()
+	if not params then return true end
+	params.FilterDescendantsInstances = m2AimbotIgnoreList()
+	local hit = m2Ws:Raycast(from, toPos - from, params)
+	return hit ~= nil and (toPos - hit.Position).Magnitude > 3
+end
+
+local function m2AimbotHasLOS(toPos)
+	local ok, blocked = pcall(m2AimbotRayBlocked, toPos)
+	return ok and not blocked
+end
+
+local function m2AimbotPart(pl)
+	local ch = pl and pl.Character
+	local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+	local part = ch and (ch:FindFirstChild('UpperTorso') or ch:FindFirstChild('HumanoidRootPart'))
+	if hum and part and hum.Health > 0 then return part end
+	return nil
+end
+
+local function m2AimbotAngleToCam(part)
+	local cam = m2Ws.CurrentCamera
+	if not cam or not part then return nil end
+	local delta = part.Position - cam.CFrame.Position
+	if delta.Magnitude < 0.01 then return 0 end
+	local dot = math.clamp(cam.CFrame.LookVector:Dot(delta.Unit), -1, 1)
+	return math.deg(math.acos(dot))
+end
+
+local function m2AimbotIsTarget(myRole, role)
+	return role == 'Murderer'
+end
+
+local function m2AimbotRestoreCamera()
+	if not m2.aimbotFP then return end
+	local lp = m2Players.LocalPlayer
+	pcall(function()
+		if lp then lp.CameraMode = m2.aimbotPrevCamMode or Enum.CameraMode.Classic end
+	end)
+	m2.aimbotFP = false
+end
+
+local function m2AimbotPickTarget(myRole, roles)
+	local lp = m2Players.LocalPlayer
+	local myRoot = m2MyRoot()
+	local cam = m2Ws.CurrentCamera
+	local origin = myRoot and myRoot.Position or (cam and cam.CFrame.Position)
+	if not lp or not origin then return nil, nil end
+	local best, bestPart, bestScore = nil, nil, math.huge
+	for _, pl in ipairs(m2Players:GetPlayers()) do
+		if pl ~= lp and m2AimbotIsTarget(myRole, roles[pl]) then
+			local part = m2AimbotPart(pl)
+			if part then
+				local angle = m2AimbotAngleToCam(part)
+				local d = (part.Position - origin).Magnitude
+				if angle and angle <= 70 and m2AimbotHasLOS(part.Position) then
+					local score = angle + d * 0.12
+					if score < bestScore then
+						best, bestPart, bestScore = pl, part, score
+					end
+				end
+			end
+		end
+	end
+	return best, bestPart
+end
+
+local function m2AimbotStop()
+	if m2.aimbotConn then
+		pcall(function() m2.aimbotConn:Disconnect() end)
+		m2.aimbotConn = nil
+	end
+	m2.aimbotActive = false
+	m2.aimbotTarget = nil
+	m2AimbotRestoreCamera()
+end
+
+local function m2AimbotFrame()
+	if not m2.aimbotOn or not m2.aimbotActive then return end
+	local cam = m2Ws.CurrentCamera
+	if not cam then return end
+	local now = tick()
+	local roles = m2.roleCache
+	if not roles or now - (m2.roleCacheAt or 0) > 0.6 then return end
+	local target = m2.aimbotTarget
+	local part = target and m2AimbotPart(target) or nil
+	if part and (not m2.aimbotTargetLOSAt or now - m2.aimbotTargetLOSAt >= 0.2) then
+		m2.aimbotTargetLOS = m2AimbotHasLOS(part.Position)
+		m2.aimbotTargetLOSAt = now
+	end
+	local angle = part and m2AimbotAngleToCam(part) or nil
+	if not part or not angle or angle > 70 or roles[target] ~= 'Murderer' or not m2.aimbotTargetLOS then
+		target, part = m2AimbotPickTarget('Sheriff', roles)
+		m2.aimbotTarget = target
+		m2.aimbotTargetLOS = true
+		m2.aimbotTargetLOSAt = now
+	end
+	if part then
+		local a = m2AimbotAngleToCam(part)
+		if a and a > 0.5 then
+			pcall(function()
+				cam.CFrame = CFrame.lookAt(cam.CFrame.Position, part.Position)
+			end)
+		end
+	end
+end
+
+local function m2AimbotSync()
+	if not m2.aimbotOn then m2AimbotStop() return end
+	local lp = m2Players.LocalPlayer
+	local now = tick()
+	if not m2.roleCache or now - (m2.roleCacheAt or 0) > 0.6 then
+		m2.roleCache, m2.roleCacheActive = m2ComputeRoles()
+		m2.roleCacheAt = now
+	end
+	local myRole = m2.roleCache[lp]
+	local qualifies = m2.roleCacheActive == true and (myRole == 'Sheriff' or myRole == 'Hero')
+	if not qualifies and myRole == '?' and m2.roleCacheActive and m2PlayerHasGunEquipped() then
+		qualifies = true
+	end
+	if not qualifies then
+		m2AimbotStop()
+		return
+	end
+	if not m2.aimbotActive then
+		m2.aimbotActive = true
+		if not m2.aimbotFP then
+			local okCam = pcall(function()
+				m2.aimbotPrevCamMode = lp.CameraMode
+				lp.CameraMode = Enum.CameraMode.LockFirstPerson
+			end)
+			if okCam then m2.aimbotFP = true end
+		end
+		if not m2.aimbotConn then
+			m2.aimbotConn = m2Run.RenderStepped:Connect(m2AimbotFrame)
+		end
+	end
+end
+
+local function m2SetAimbot(on)
+	m2.aimbotOn = on == true
+	if not m2.aimbotOn then
+		m2AimbotStop()
+		if m2.aimbotSyncConn then
+			pcall(function() m2.aimbotSyncConn:Disconnect() end)
+			m2.aimbotSyncConn = nil
+		end
+		return
+	end
+	m2AimbotSync()
+	if not m2.aimbotSyncConn then
+		m2.aimbotSyncConn = m2Run.Heartbeat:Connect(function()
+			local now = tick()
+			if now - (m2.aimbotSyncAt or 0) >= 0.25 then
+				m2.aimbotSyncAt = now
+				m2AimbotSync()
+			end
+		end)
+	end
+end
+
 local function m2AddToggle(category, name, about, setter)
 	local win = AlSploitGui.categories and AlSploitGui.categories[category]
 	if not win or not win.module then return nil end
@@ -22785,6 +23044,783 @@ local function m2AddSpeed()
 	return mod
 end
 
+
+-- ===== Render: Fullbright / No Fog =====
+local m2LightSaved = nil
+local function m2SetFullbright(on)
+	local light = game:GetService('Lighting')
+	if on then
+		if not m2LightSaved then
+			m2LightSaved = {
+				ClockTime = light.ClockTime,
+				Brightness = light.Brightness,
+				Ambient = light.Ambient,
+				OutdoorAmbient = light.OutdoorAmbient,
+				GlobalShadows = light.GlobalShadows,
+			}
+		end
+		pcall(function()
+			light.ClockTime = 14
+			light.Brightness = 3
+			light.Ambient = Color3.fromRGB(160, 160, 160)
+			light.OutdoorAmbient = Color3.fromRGB(180, 180, 180)
+			light.GlobalShadows = false
+		end)
+	elseif m2LightSaved then
+		pcall(function()
+			for k, v in pairs(m2LightSaved) do light[k] = v end
+		end)
+		m2LightSaved = nil
+	end
+end
+
+local m2FogSaved = nil
+local function m2SetNoFog(on)
+	local light = game:GetService('Lighting')
+	if on then
+		if not m2FogSaved then
+			m2FogSaved = { FogEnd = light.FogEnd, FogStart = light.FogStart }
+			local atmo = light:FindFirstChildOfClass('Atmosphere')
+			if atmo then m2FogSaved.atmo = atmo; m2FogSaved.density = atmo.Density; m2FogSaved.glare = atmo.Glare; m2FogSaved.haze = atmo.Haze end
+		end
+		pcall(function()
+			light.FogEnd = 100000
+			light.FogStart = 0
+			if m2FogSaved.atmo then
+				m2FogSaved.atmo.Density = 0
+				m2FogSaved.atmo.Glare = 0
+				m2FogSaved.atmo.Haze = 0
+			end
+		end)
+	elseif m2FogSaved then
+		pcall(function()
+			light.FogEnd = m2FogSaved.FogEnd
+			light.FogStart = m2FogSaved.FogStart
+			if m2FogSaved.atmo then
+				m2FogSaved.atmo.Density = m2FogSaved.density
+				m2FogSaved.atmo.Glare = m2FogSaved.glare
+				m2FogSaved.atmo.Haze = m2FogSaved.haze
+			end
+		end)
+		m2FogSaved = nil
+	end
+end
+
+-- ===== Blatant: Auto Jump =====
+local function m2SetAutoJump(on)
+	if m2.autoJumpConn then m2.autoJumpConn:Disconnect() m2.autoJumpConn = nil end
+	if not on then
+		local lp = m2Players.LocalPlayer
+		local hum = lp and lp.Character and lp.Character:FindFirstChildOfClass('Humanoid')
+		if hum then pcall(function() hum.Jump = false end) end
+		return
+	end
+	m2.autoJumpConn = m2Run.Heartbeat:Connect(function()
+		local lp = m2Players.LocalPlayer
+		local hum = lp and lp.Character and lp.Character:FindFirstChildOfClass('Humanoid')
+		if not hum or hum.Health <= 0 then return end
+		local st = hum:GetState()
+		if st == Enum.HumanoidStateType.Running or st == Enum.HumanoidStateType.Landed then
+			pcall(function() hum.Jump = true end)
+		end
+	end)
+end
+
+-- ===== Combat: Auto Shoot / Auto Throw Knife =====
+local function m2SetAutoShoot(on)
+	if m2.autoShootOn == on then return end
+	m2.autoShootOn = on == true
+	if not m2.autoShootOn then return end
+	task.spawn(function()
+		while m2.autoShootOn do
+			task.wait(0.45)
+			if not m2.autoShootOn then break end
+			local roles = m2.roleCache
+			if not roles or tick() - (m2.roleCacheAt or 0) > 0.6 then
+				roles = m2ComputeRoles()
+			end
+			local lp = m2Players.LocalPlayer
+			local myRole = roles[lp]
+			if (myRole == 'Sheriff' or myRole == 'Hero' or (myRole == '?' and m2PlayerHasGunEquipped())) and m2PlayerHasGunEquipped() then
+				local tp = m2AimPoint('gun')
+				if tp then
+					if m2.aimHookInstalled then
+						local ch = lp.Character
+						for _, t in ipairs(ch and ch:GetChildren() or {}) do
+							local n = t.Name:lower()
+							if t:IsA('Tool') and (n:find('gun', 1, true) or n:find('revolver', 1, true) or n:find('pistol', 1, true)) then
+								pcall(function() t:Activate() end)
+								break
+							end
+						end
+					else
+						pcall(m2ManualShootGun)
+					end
+				end
+			end
+		end
+	end)
+end
+
+local function m2SetAutoThrowKnife(on)
+	if m2.autoThrowOn == on then return end
+	m2.autoThrowOn = on == true
+	if not m2.autoThrowOn then return end
+	task.spawn(function()
+		while m2.autoThrowOn do
+			task.wait(1.6)
+			if not m2.autoThrowOn then break end
+			if m2PlayerHasKnifeEquipped() then
+				local tp = m2AimPoint('knife')
+				if tp then pcall(m2ManualThrowKnife) end
+			end
+		end
+	end)
+end
+
+-- ===== Utility: Anti AFK =====
+local function m2SetAntiAfk(on)
+	if m2.afkConn then m2.afkConn:Disconnect() m2.afkConn = nil end
+	if not on then return end
+	local lp = m2Players.LocalPlayer
+	if not lp then return end
+	m2.afkConn = lp.Idled:Connect(function()
+		pcall(function()
+			local vu = game:GetService('VirtualUser')
+			vu:CaptureController()
+			vu:ClickButton2(Vector2.new())
+		end)
+	end)
+end
+
+
+-- ===== Utility: Auto Vote Map (VotePad touch spam) =====
+local m2VotePriorities = {
+	'Workplace', 'Mil Base', 'Mansion 2', 'House 2', 'Bank 2',
+	'Police Station', 'Research Facility',
+}
+local m2VoteCache, m2VoteCacheAt = nil, 0
+
+local function m2VoteMapName(obj)
+	if not obj then return nil end
+	local holder = obj:IsA('Model') and obj or obj.Parent
+	local scope = holder or obj
+	for _, d in ipairs(scope:GetDescendants()) do
+		if d:IsA('TextLabel') then
+			local t = tostring(d.Text or '')
+			if #t > 2 and t ~= 'None' and not t:find('Waiting', 1, true) and not t:find('Votes', 1, true) then
+				return t
+			end
+		end
+	end
+	return nil
+end
+
+local function m2VoteFindPads()
+	local now = tick()
+	if m2VoteCache and now - m2VoteCacheAt < 6 then return m2VoteCache end
+	m2VoteCacheAt = now
+	local pads = {}
+	local lobby = m2Ws:FindFirstChild('Lobby') or m2Ws:FindFirstChild('Map') or m2Ws:FindFirstChild('VotePads')
+	if not lobby then m2VoteCache = {} return m2VoteCache end
+	local ok, err = pcall(function()
+		for _, d in ipairs(lobby:GetDescendants()) do
+			if d:IsA('BasePart') then
+				local n = d.Name:lower()
+				local isPad = n:find('votepad', 1, true) ~= nil
+					or (n:find('pad', 1, true) ~= nil and (d:FindFirstChild('TouchInterest') ~= nil or n:find('vote', 1, true) ~= nil))
+					or (d.Parent and d.Parent.Name:lower():find('votepads', 1, true) ~= nil)
+				if isPad and d:FindFirstChild('TouchInterest') then
+					local name = m2VoteMapName(d)
+					if name then table.insert(pads, {pad = d, name = name}) end
+				end
+			end
+		end
+	end)
+	if not ok then pads = {} end
+	m2VoteCache = pads
+	return pads
+end
+
+local function m2VotePickPad(pads)
+	local best, bestPrio = nil, math.huge
+	for _, e in ipairs(pads) do
+		local low = e.name:lower()
+		for idx, pn in ipairs(m2VotePriorities) do
+			if low:find(pn:lower(), 1, true) and idx < bestPrio then
+				best, bestPrio = e, idx
+				break
+			end
+		end
+	end
+	return best or pads[1] or nil
+end
+
+local function m2VoteSetSpawnNear(pad)
+	local lp = m2Players.LocalPlayer
+	if not (lp and pad) then return end
+	local best, bestDist = nil, math.huge
+	for _, d in ipairs(m2Ws:GetDescendants()) do
+		if d:IsA('SpawnLocation') then
+			local dist = (d.Position - pad.Position).Magnitude
+			if dist < bestDist then best, bestDist = d, dist end
+		end
+	end
+	if best and bestDist < 80 then
+		pcall(function() lp.RespawnLocation = best end)
+	end
+end
+
+local function m2VoteTouch(pad, hrp)
+	if not (pad and hrp) then return end
+	if type(firetouchinterest) == 'function' then
+		pcall(function() firetouchinterest(pad, hrp, 0) end)
+		pcall(function() firetouchinterest(pad, hrp, 1) end)
+	end
+end
+
+local function m2VoteRoundActive()
+	local ok, mapRoot = pcall(m2CurrentMapRoot)
+	if ok and mapRoot then return true end
+	if m2.roleCacheActive == true then return true end
+	local root = m2MyRoot()
+	local lobbyPos = m2FindLobbySpawnCFrame()
+	if root and lobbyPos and (root.Position - lobbyPos).Magnitude > 120 then return true end
+	return false
+end
+
+local function m2SetAutoVoteMap(on)
+	m2.voteAutoOn = on == true
+	if not m2.voteAutoOn then
+		m2.voteSavedPos = nil
+		m2.votePad = nil
+		return
+	end
+	local root = m2MyRoot()
+	if not root then
+		m2Notify('Auto Vote Map: no character')
+		return
+	end
+	m2.voteSavedPos = root.CFrame
+	m2Notify('Auto Vote Map: position saved')
+	task.spawn(function()
+		while m2.voteAutoOn do
+			if m2VoteRoundActive() then
+				m2.voteSavedPos = nil
+				m2.votePad = nil
+				m2.voteAutoOn = false
+				m2Notify('Auto Vote Map: map found, teleporting')
+				pcall(function() if m2.voteMod and m2.voteMod.enabled == true then m2.voteMod:flip() end end)
+				pcall(m2TeleportToMap)
+				return
+			end
+			local saved = m2.voteSavedPos
+			if not saved then return end
+			local pads = m2VoteFindPads()
+			local pad = nil
+			local bestD = 15
+			for _, e in ipairs(pads) do
+				local d = (e.pad.Position - saved.Position).Magnitude
+				if d < bestD then bestD, pad = d, e.pad end
+			end
+			m2.votePad = pad
+			local char = m2Players.LocalPlayer.Character
+			local hrp = char and char:FindFirstChild('HumanoidRootPart')
+			if hrp and hrp.Parent then
+				pcall(function()
+					hrp.AssemblyLinearVelocity = Vector3.new()
+					hrp.CFrame = saved
+				end)
+				if pad then m2VoteTouch(pad, hrp) end
+				local t0 = tick()
+				while m2.voteAutoOn and tick() - t0 < 1.1 do
+					if hrp.Parent ~= char or m2VoteRoundActive() then break end
+					pcall(function() hrp.CFrame = saved end)
+					m2Run.Heartbeat:Wait()
+				end
+				if pad then m2VoteTouch(pad, hrp) end
+				pcall(function() hrp.CFrame = saved * CFrame.new(0, 6, 0) end)
+			end
+			task.wait(1.9)
+		end
+		m2.voteSavedPos = nil
+	end)
+end
+
+-- ===== Utility: Auto Equip Tools =====
+local function m2SetAutoEquip(on)
+	if m2.autoEquipConn then m2.autoEquipConn:Disconnect() m2.autoEquipConn = nil end
+	if m2.autoEquipChild then m2.autoEquipChild:Disconnect() m2.autoEquipChild = nil end
+	if not on then return end
+	local lp = m2Players.LocalPlayer
+	if not lp then return end
+	local function equipTool(t)
+		if not (t and t:IsA('Tool')) then return end
+		local n = t.Name:lower()
+		if not (n:find('gun', 1, true) or n:find('revolver', 1, true) or n:find('pistol', 1, true) or n:find('knife', 1, true) or n:find('blade', 1, true)) then return end
+		local ch = lp.Character
+		local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+		if hum and t.Parent == ch then pcall(function() hum:EquipTool(t) end) end
+	end
+	local function watch(c)
+		if not c then return end
+		if m2.autoEquipChild then m2.autoEquipChild:Disconnect() end
+		m2.autoEquipChild = c.ChildAdded:Connect(equipTool)
+		for _, t in ipairs(c:GetChildren()) do equipTool(t) end
+		local bp = lp:FindFirstChildOfClass('Backpack')
+		if bp then
+			if m2.autoEquipBp then m2.autoEquipBp:Disconnect() end
+			m2.autoEquipBp = bp.ChildAdded:Connect(function(t)
+				task.wait(0.05)
+				local h = lp.Character and lp.Character:FindFirstChildOfClass('Humanoid')
+				if h and t.Parent == lp.Character then pcall(function() h:EquipTool(t) end) end
+			end)
+		end
+	end
+	if lp.Character then watch(lp.Character) end
+	m2.autoEquipConn = lp.CharacterAdded:Connect(function(c)
+		task.wait(0.2)
+		watch(c)
+	end)
+end
+
+-- ===== Uniwersalny chat (TextChatService / legacy) =====
+local function m2SendChat(msg)
+	local ok, sent = pcall(function()
+		-- MM2: potwierdzony dzialajacy transport (Chat Spam)
+		local rs0 = game:GetService('ReplicatedStorage')
+		local ev0 = rs0:FindFirstChild('DefaultChatSystemChatEvents')
+		local say0 = ev0 and ev0:FindFirstChild('SayMessageRequest') or rs0:FindFirstChild('SayMessageRequest', true)
+		if say0 then say0:FireServer(msg, 'normalchat') return true end
+		local tcs = game:GetService('TextChatService')
+		if tcs and tcs.ChatVersion == Enum.ChatVersion.TextChatService then
+			local ch = tcs.TextChannels:FindFirstChild('RBXGeneral') or tcs.TextChannels:FindFirstChild('General')
+			if not ch then
+				for _, c in ipairs(tcs.TextChannels:GetChildren()) do
+					if c:IsA('TextChannel') then ch = c break end
+				end
+			end
+			if ch then ch:SendAsync(msg) return true end
+		end
+		local rs = game:GetService('ReplicatedStorage')
+		local ev = rs:FindFirstChild('DefaultChatSystemChatEvents')
+		local say = ev and ev:FindFirstChild('SayMessageRequest') or rs:FindFirstChild('SayMessageRequest', true)
+		if say then say:FireServer(msg, 'All') return true end
+		return false
+	end)
+	return ok and sent == true
+end
+
+-- ===== Utility: Reveal Roles (chat) =====
+local function m2SetRevealRoles(on)
+	if m2.revealConn then m2.revealConn:Disconnect() m2.revealConn = nil end
+	if not on then return end
+	m2.revealConn = m2Run.Heartbeat:Connect(function()
+		local now = tick()
+		if now - (m2.revealAt or 0) < 6 then return end
+		local roles, active = m2.roleCache, m2.roleCacheActive
+		if not roles or now - (m2.roleCacheAt or 0) > 0.6 then
+			roles, active = m2ComputeRoles()
+			m2.roleCache, m2.roleCacheActive, m2.roleCacheAt = roles, active, now
+		end
+		if not active then return end
+		local mur, sher = nil, nil
+		for pl, role in pairs(roles) do
+			if role == 'Murderer' then mur = pl.DisplayName or pl.Name end
+			if role == 'Sheriff' then sher = pl.DisplayName or pl.Name end
+		end
+		if not mur and not sher then return end
+		m2.revealAt = now
+		local msg = ('Roles -> Murderer: %s | Sheriff: %s [Night Blade On Top]'):format(mur or '?', sher or '?')
+		m2SendChat(msg)
+	end)
+end
+
+-- ===== Render: Murderer Alert =====
+local function m2SetMurdererAlert(on)
+	if m2.alertConn then m2.alertConn:Disconnect() m2.alertConn = nil end
+	if not on then return end
+	m2.alertConn = m2Run.Heartbeat:Connect(function()
+		local now = tick()
+		if now - (m2.alertAt or 0) < 10 then return end
+		local roles, active = m2.roleCache, m2.roleCacheActive
+		if not roles or now - (m2.roleCacheAt or 0) > 0.6 then
+			roles, active = m2ComputeRoles()
+			m2.roleCache, m2.roleCacheActive, m2.roleCacheAt = roles, active, now
+		end
+		if not active then return end
+		local root = m2MyRoot()
+		if not root then return end
+		for pl, role in pairs(roles) do
+			if role == 'Murderer' and pl ~= m2Players.LocalPlayer then
+				local ch = pl.Character
+				local hrp = ch and ch:FindFirstChild('HumanoidRootPart')
+				if hrp and (hrp.Position - root.Position).Magnitude < 45 then
+					m2.alertAt = now
+					m2Notify('Murderer nearby: ' .. (pl.DisplayName or pl.Name))
+					return
+				end
+			end
+		end
+	end)
+end
+
+-- ===== Blatant: Spin =====
+local function m2SetSpin(on)
+	if m2.spinConn then m2.spinConn:Disconnect() m2.spinConn = nil end
+	if not on then return end
+	m2.spinConn = m2Run.Heartbeat:Connect(function(dt)
+		local root = m2MyRoot()
+		if root then pcall(function() root.CFrame = root.CFrame * CFrame.Angles(0, math.rad((m2.spinSpeed or 720) * (dt or 1/60)), 0) end) end
+	end)
+end
+
+local function m2AddSpin()
+	local win = AlSploitGui.categories and AlSploitGui.categories['Blatant']
+	if not win or not win.module then return nil end
+	local mod
+	mod = win:module('Spin', {
+		label = 'Spin',
+		about = 'Spins your character continuously.',
+		toggled = function()
+			local on = mod and mod.enabled == true
+			task.spawn(function() pcall(m2SetSpin, on) end)
+		end,
+	})
+	if mod and mod.slider then
+		mod:slider('Spin Speed', {
+			min = 60,
+			max = 3600,
+			default = m2.spinSpeed or 720,
+			decimal = 1,
+			about = 'Degrees per second (720 = 12 deg/frame at 60 FPS).',
+			changed = function(v, wasReleased)
+				m2.spinSpeed = math.clamp(math.floor((tonumber(v) or 720) + 0.5), 60, 3600)
+				if wasReleased then pcall(function() if type(writefile) == 'function' then writefile('M2DUELS Config/spin-speed.txt', tostring(m2.spinSpeed)) end end) end
+			end,
+		})
+	end
+	return mod
+end
+
+
+-- ===== Troll: Twerk =====
+local function m2SetTwerk(on)
+	if m2.twerkConn then m2.twerkConn:Disconnect() m2.twerkConn = nil end
+	m2.twerkOffset = nil
+	if not on then return end
+	m2.twerkConn = m2Run.Heartbeat:Connect(function()
+		local root = m2MyRoot()
+		if not root then return end
+		local t = tick() * 18
+		local nxt = Vector3.new(math.sin(t) * 1.35, -0.45 + math.sin(t * 2) * 0.3, 0)
+		local prev = m2.twerkOffset or Vector3.new()
+		local delta = nxt - prev
+		m2.twerkOffset = nxt
+		pcall(function() root.CFrame = root.CFrame * CFrame.new(delta.X, delta.Y, delta.Z) end)
+	end)
+end
+
+
+-- ===== Troll: Chat Spam =====
+local m2TrollLines = {
+	'ez mm2 😎 [Night Blade On Top]', 'murderer is right behind you 👀 [Night Blade On Top]', 'skill issue 💀 [Night Blade On Top]',
+	'nice knife bro 🔪 [Night Blade On Top]', 'who wants free coins?? 🪙 [Night Blade On Top]', 'im not hacking i just have aim 😇 [Night Blade On Top]',
+	'2027 letss gooo 🎆 [Night Blade On Top]', 'gg wp 🔥 [Night Blade On Top]',
+}
+local function m2SetChatSpam(on)
+	if m2.chatSpamConn then m2.chatSpamConn:Disconnect() m2.chatSpamConn = nil end
+	if not on then return end
+	local i = 0
+	m2.chatSpamConn = m2Run.Heartbeat:Connect(function()
+		local now = tick()
+		if now - (m2.chatSpamAt or 0) < 3 then return end
+		m2.chatSpamAt = now
+		i = i + 1
+		local msg = m2TrollLines[((i - 1) % #m2TrollLines) + 1]
+		m2SendChat(msg)
+	end)
+end
+
+-- ===== Troll: click-only przyciski =====
+local function m2AddTrollButtons()
+	local win = AlSploitGui.categories and AlSploitGui.categories['Blatant']
+	if not win or not win.module then return end
+	local function clickModule(name, about, callback)
+		local mod = win:module(name, {
+			label = name,
+			about = about,
+			toggled = function() end,
+		})
+		if not mod then return nil end
+		local card = mod.row
+		local body = mod.frame
+		local function hideControls()
+			if not card then return end
+			for _, d in ipairs(card:GetDescendants()) do
+				if d.Name == 'Switch' or d.Name == 'Expand' then pcall(function() d.Visible = false end) end
+			end
+		end
+		hideControls()
+		task.defer(function() task.wait(0.25) hideControls() end)
+		mod.flip = function() task.spawn(callback) end
+		local header = card and card:FindFirstChild('Header', true)
+		if header then
+			header.MouseButton2Click:Connect(function()
+				if body then body.Visible = false end
+				hideControls()
+			end)
+		end
+		return mod
+	end
+	clickModule('Rocket Jump', 'Launches you high and forward.', function()
+		local lp = m2Players.LocalPlayer
+		local ch = lp and lp.Character
+		local root = m2MyRoot()
+		local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+		if not (root and hum) then return end
+		local look = root.CFrame.LookVector
+		pcall(function()
+			hum:ChangeState(Enum.HumanoidStateType.Jumping)
+			hum.Jump = true
+		end)
+		local t0 = tick()
+		while tick() - t0 < 0.45 and root.Parent and hum.Health > 0 do
+			pcall(function()
+				root.AssemblyLinearVelocity = Vector3.new(look.X * 75, 150, look.Z * 75)
+			end)
+			m2Run.Heartbeat:Wait()
+		end
+		pcall(function() hum.Jump = false end)
+		m2Notify('Rocket Jump!')
+	end)
+	clickModule('Fake Dead', 'Collapses your character for 3 seconds.', function()
+		local lp = m2Players.LocalPlayer
+		local ch = lp and lp.Character
+		local hum = ch and ch:FindFirstChildOfClass('Humanoid')
+		local root = m2MyRoot()
+		if not (hum and root) then return end
+		pcall(function()
+			hum.PlatformStand = true
+			root.CFrame = root.CFrame * CFrame.Angles(math.rad(90), 0, 0)
+		end)
+		task.delay(3, function()
+			if hum.Parent == ch then
+				pcall(function()
+					hum.PlatformStand = false
+					hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+				end)
+			end
+		end)
+		m2Notify('Fake Dead (3s)')
+	end)
+end
+
+
+-- ===== Utility: Auto Farm (MP2 CoinContainer) =====
+local m2CoinKeywords = {'coin', 'gold', 'cand', 'snowtoken', 'beachball'}
+local m2FarmSavedCollide = {}
+local m2FarmIgnore = {}
+local m2FarmList = {}
+local m2FarmListAt = 0
+local m2FarmContainer = nil
+local m2FarmContainerAt = 0
+local m2FarmNoCoinAt = 0
+
+local function m2FarmGetContainer()
+	local now = tick()
+	if now - m2FarmContainerAt < 1 then return m2FarmContainer end
+	m2FarmContainerAt = now
+	local found = nil
+	pcall(function()
+		local c = m2Ws:FindFirstChild('CoinContainer', true)
+		if not c then return end
+		local cur, bad = c, false
+		for _ = 1, 12 do
+			if not cur or cur == m2Ws then break end
+			local n = cur.Name:lower()
+			if n:find('lobby', 1, true) or n:find('display', 1, true) or n:find('vote', 1, true) or n:find('preview', 1, true) or n:find('showcase', 1, true) or n:find('shop', 1, true) then
+				bad = true break
+			end
+			cur = cur.Parent
+		end
+		if not bad then found = c end
+	end)
+	m2FarmContainer = found
+	return m2FarmContainer
+end
+
+local function m2FarmIsCoin(inst)
+	if not inst or not inst:IsA('PVInstance') then return false end
+	local n = inst.Name:lower()
+	for _, bad in ipairs({'bag', 'display', 'shop', 'decor', 'stand', 'sign', 'pedestal'}) do
+		if n:find(bad, 1, true) then return false end
+	end
+	for _, kw in ipairs(m2CoinKeywords) do
+		if n:find(kw, 1, true) then return true end
+	end
+	return false
+end
+
+local function m2FarmCoinPos(inst)
+	if inst:IsA('BasePart') then return inst.Position end
+	local ok, part = pcall(function() return inst:FindFirstChildWhichIsA('BasePart', true) end)
+	if ok and part then return part.Position end
+	return nil
+end
+
+local function m2FarmInCharacter(inst)
+	local cur = inst
+	for _ = 1, 10 do
+		if not cur or cur == m2Ws then return false end
+		if cur:IsA('Model') and cur:FindFirstChildOfClass('Humanoid') then return true end
+		cur = cur.Parent
+	end
+	return false
+end
+
+local function m2FarmListCoins()
+	local now = tick()
+	local container = m2FarmGetContainer()
+	local interval = container and 0.3 or 1.5
+	if now - m2FarmListAt < interval then return m2FarmList end
+	m2FarmListAt = now
+	local out = {}
+	if not container then m2FarmList = {} return m2FarmList end
+	local scope = container
+	pcall(function()
+		for _, d in ipairs(scope:GetDescendants()) do
+			if m2FarmIsCoin(d) and not m2FarmInCharacter(d) then
+				local parentIsCoin = d.Parent and m2FarmIsCoin(d.Parent)
+				if not parentIsCoin then
+					local pos = m2FarmCoinPos(d)
+					if pos then out[#out + 1] = {obj = d, pos = pos} end
+				end
+			end
+		end
+	end)
+	m2FarmList = out
+	return out
+end
+
+local function m2FarmPickCoin(origin)
+	local now = tick()
+	local best, bestDist = nil, math.huge
+	for _, e in ipairs(m2FarmListCoins()) do
+		local obj = e.obj
+		if obj.Parent and not (m2FarmIgnore[obj] and now < m2FarmIgnore[obj]) then
+			local pos = e.pos
+			if (pos - origin).Magnitude < bestDist then
+				local claimed = false
+				for _, pl in ipairs(m2Players:GetPlayers()) do
+					if pl ~= m2Players.LocalPlayer then
+						local ch = pl.Character
+						local hrp = ch and ch:FindFirstChild('HumanoidRootPart')
+						if hrp and (hrp.Position - pos).Magnitude < 5 then claimed = true break end
+					end
+				end
+				if not claimed then best, bestDist = e, (pos - origin).Magnitude end
+			end
+		end
+	end
+	return best
+end
+
+local function m2FarmRestore()
+	for part, orig in pairs(m2FarmSavedCollide) do
+		pcall(function() if part.Parent then part.CanCollide = orig end end)
+	end
+	m2FarmSavedCollide = {}
+	local lp = m2Players.LocalPlayer
+	local root = m2MyRoot()
+	if root and m2FarmYaw ~= nil then
+		pcall(function() root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, m2FarmYaw, 0) end)
+	end
+	m2FarmYaw = nil
+	m2FarmList = {}
+	m2FarmContainer = nil
+end
+
+pcall(function()
+	local ev = game:GetService('ReplicatedStorage'):FindFirstChild('CoinCollected', true)
+	if ev and ev:IsA('RemoteEvent') then
+		ev.OnClientEvent:Connect(function(_, current, max)
+			if not m2.autoFarmOn then return end
+			if type(current) == 'number' and type(max) == 'number' and max > 0 and current >= max then
+				m2Notify('Auto Farm: bag full')
+				pcall(function()
+					if m2.farmMod and m2.farmMod.enabled == true then m2.farmMod:flip() end
+				end)
+				m2SetAutoFarm(false)
+			end
+		end)
+	end
+end)
+
+local function m2SetAutoFarm(on)
+	m2.autoFarmOn = on == true
+	if not m2.autoFarmOn then
+		m2FarmRestore()
+		return
+	end
+	local lp = m2Players.LocalPlayer
+	local root0 = m2MyRoot()
+	if not root0 then m2Notify('Auto Farm: no character') m2.autoFarmOn = false return end
+	m2FarmYaw = nil
+	pcall(function() m2FarmYaw = select(2, root0.CFrame:ToEulerAnglesYXZ()) end)
+	task.spawn(function()
+		while m2.autoFarmOn do
+			local char = lp and lp.Character
+			local root = m2MyRoot()
+			if not (char and root and root.Parent) then task.wait(0.3) continue end
+			-- wylacz kolizje tylko na czas farmienia, zapisujac ORYGINALNE wartosci
+			pcall(function()
+				for _, part in ipairs(char:GetDescendants()) do
+					if part:IsA('BasePart') then
+						if m2FarmSavedCollide[part] == nil then m2FarmSavedCollide[part] = part.CanCollide end
+						part.CanCollide = false
+					end
+				end
+			end)
+			local lie = CFrame.Angles(math.rad(90), 0, 0)
+			local best = m2FarmPickCoin(root.Position)
+			if not best then
+				local now = tick()
+				if now - m2FarmNoCoinAt >= 10 then
+					m2FarmNoCoinAt = now
+					m2Notify('Auto Farm: no coins found')
+				end
+				task.wait(0.5)
+				continue
+			end
+			local dest = best.pos
+			local dist = (dest - root.Position).Magnitude
+			if dist > 120 then
+				pcall(function()
+					root.AssemblyLinearVelocity = Vector3.new()
+					root.CFrame = CFrame.new(dest) * lie
+				end)
+			else
+				local dur = math.max(dist / 60, 0.08)
+				local tween = nil
+				pcall(function()
+					tween = game:GetService('TweenService'):Create(root, TweenInfo.new(dur, Enum.EasingStyle.Linear), {
+						CFrame = CFrame.new(dest) * lie,
+					})
+					tween:Play()
+				end)
+				if tween then
+					while m2.autoFarmOn and tween.PlaybackState == Enum.PlaybackState.Playing do task.wait() end
+					if not m2.autoFarmOn then pcall(function() tween:Cancel() end) end
+				end
+			end
+			task.wait(0.15)
+			if best.obj.Parent then m2FarmIgnore[best.obj] = tick() + 12 end
+		end
+		m2FarmRestore()
+	end)
+end
+
 m2AddToggle('Render', 'ESP', 'Highlights other players', m2SetEsp)
 m2AddToggle('Render', 'Custom Chat', 'Dark custom chat: single feed, all channels in one chat (no tabs).', m2SetCustomChat)
 m2AddToggle('Render', 'ShowFPS', 'FPS counter pill (draggable while the menu is open).', m2SetShowFps)
@@ -22798,8 +23834,76 @@ m2AddFlingPlayer()
 m2AddTeleportOptions()
 m2AddToggle('Combat', 'KillAura', 'Murderer: auto-swing knife in range.', m2SetKillAura)
 m2AddKillAll()
+m2AddToggle('Combat', 'Silent Aim', 'Sheriff/Hero: redirect shots to murderer, no range limit.', m2SetSilentAim)
+m2AddToggle('Combat', 'Knife Throw Aim', 'Murderer: redirect knife throws, no range limit.', m2SetKnifeThrowAim)
+m2AddToggle('Combat', 'Aimbot', 'Camera lock as Sheriff/Hero only.', m2SetAimbot)
 m2AddToggle('Blatant', 'Noclip', 'Walk through walls. Restores collisions when disabled.', m2SetNoclip)
 m2AddToggle('Utility', 'Auto Grab Gun', 'Automatically grabs the dropped gun.', m2SetAutoGrabGun)
+m2AddToggle('Render', 'Fullbright', 'Brightens the map; restores lighting when disabled.', m2SetFullbright)
+m2AddToggle('Render', 'No Fog', 'Removes fog and atmosphere haze.', m2SetNoFog)
+m2AddToggle('Blatant', 'Auto Jump', 'Holds jump automatically while walking.', m2SetAutoJump)
+m2AddToggle('Combat', 'Auto Shoot', 'Sheriff/Hero: fires at visible Murderer automatically.', m2SetAutoShoot)
+m2AddToggle('Combat', 'Auto Throw Knife', 'Murderer: auto-throws knife at visible targets.', m2SetAutoThrowKnife)
+m2AddToggle('Utility', 'Anti AFK', 'Prevents idle kick.', m2SetAntiAfk)
+m2.voteMod = m2AddToggle('Utility', 'Auto Vote Map', 'Saves click spot, respawns there to vote until the map appears.', m2SetAutoVoteMap)
+m2AddToggle('Render', 'Murderer Alert', 'Notifies when the Murderer is within 45 studs.', m2SetMurdererAlert)
+m2AddSpin()
+m2AddToggle('Utility', 'Auto Equip Tools', 'Equips knife or gun automatically on pickup.', m2SetAutoEquip)
+m2AddToggle('Utility', 'Reveal Roles', 'Prints Murderer and Sheriff in chat every 6s.', m2SetRevealRoles)
+m2AddToggle('Blatant', 'Twerk', 'Bouncy troll animation.', m2SetTwerk)
+m2AddToggle('Utility', 'Chat Spam', 'Spams funny lines in chat every 3s.', m2SetChatSpam)
+m2AddTrollButtons()
+m2.farmMod = m2AddToggle('Utility', 'Auto Farm', 'Collects coins from CoinContainer automatically.', m2SetAutoFarm)
+m2AddUtilityButtons()
+
+local function m2RolesBump()
+	local now = tick()
+	if now - (m2.rolesBumpAt or 0) < 0.25 then return end
+	m2.rolesBumpAt = now
+	m2.roleCacheAt = 0
+	pcall(m2ComputeRoles)
+end
+
+pcall(function()
+	local function isMapInst(inst)
+		if not (inst:IsA('Model') or inst:IsA('Folder')) then return false end
+		local n = inst.Name:lower()
+		return not (n:find('lobby', 1, true) or n:find('vote', 1, true) or n:find('display', 1, true) or n:find('preview', 1, true) or n:find('showcase', 1, true))
+	end
+	m2Ws.ChildAdded:Connect(function(ch)
+		if isMapInst(ch) then m2RolesBump() end
+	end)
+	m2Ws.ChildRemoved:Connect(function(ch)
+		if isMapInst(ch) then m2RolesBump() end
+	end)
+	local function watchPlayer(pl)
+		local function watchChar(c)
+			c.ChildAdded:Connect(function(t) if t:IsA('Tool') then m2RolesBump() end end)
+			m2RolesBump()
+		end
+		local function watchBackpack(bp)
+			bp.ChildAdded:Connect(function(t) if t:IsA('Tool') then m2RolesBump() end end)
+		end
+		if pl.Character then watchChar(pl.Character) end
+		pl.CharacterAdded:Connect(watchChar)
+		local bp = pl:FindFirstChildOfClass('Backpack')
+		if bp then watchBackpack(bp) end
+		pl.ChildAdded:Connect(function(ch) if ch:IsA('Backpack') then watchBackpack(ch) end end)
+	end
+	for _, pl in ipairs(m2Players:GetPlayers()) do watchPlayer(pl) end
+	m2Players.PlayerAdded:Connect(watchPlayer)
+	m2Players.PlayerRemoving:Connect(m2RolesBump)
+end)
+-- jeden lekki refresh na sekunde (zywy stan serwera; cache zawsze z GetPlayers(), wiec bez duchow)
+task.spawn(function()
+	while true do
+		task.wait(1)
+		pcall(function()
+			m2.roleCacheAt = 0
+			m2ComputeRoles()
+		end)
+	end
+end)
 
 pcall(function() AlSploitGui:load() end)
 pcall(function() AlSploitGui:allowSaving() end)
@@ -22807,4 +23911,4 @@ pcall(function() AlSploitGui:flushSave() end)
 pcall(function() for _, comp in ipairs({ AlSploitGui.toggleNotifications, AlSploitGui.settingToggleNotifications }) do if comp and comp.enabled == false and comp.flip then comp:flip() end end end)
 pcall(function() AlSploitGui.menuLocked = false end)
 pcall(function() local e = getgenv and getgenv() if e then e.M2NotifyOpen = true end end)
-pcall(function() AlSploitGui:notify('M2DUELS', 'Loaded! Press Right Shift to Open', 2) end)
+pcall(function() AlSploitGui:notify('Night Blade', 'Loaded! Press Right Shift to Open', 2) end)
